@@ -13,6 +13,21 @@ CREATE TABLE "User" (
 );
 
 -- CreateTable
+CREATE TABLE "UserProfile" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "schedule" TEXT,
+    "budget" DOUBLE PRECISION,
+    "livingSpace" TEXT,
+    "activityLevel" TEXT,
+    "readinessScore" DOUBLE PRECISION,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "UserProfile_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "PetFavorite" (
     "id" TEXT NOT NULL,
     "userId" TEXT NOT NULL,
@@ -45,10 +60,16 @@ CREATE TABLE "CostEstimate" (
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "UserProfile_userId_key" ON "UserProfile"("userId");
+
+-- CreateIndex
 CREATE INDEX "PetFavorite_userId_idx" ON "PetFavorite"("userId");
 
 -- CreateIndex
 CREATE INDEX "CostEstimate_userId_idx" ON "CostEstimate"("userId");
+
+-- AddForeignKey
+ALTER TABLE "UserProfile" ADD CONSTRAINT "UserProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "PetFavorite" ADD CONSTRAINT "PetFavorite_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
