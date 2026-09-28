@@ -1,23 +1,22 @@
--- CreateSchema
-CREATE SCHEMA IF NOT EXISTS "public";
+ALTER TABLE "User"
+    ADD COLUMN "schedule" TEXT,
+    ADD COLUMN "budget" DOUBLE PRECISION,
+    ADD COLUMN "livingSpace" TEXT,
+    ADD COLUMN "activityLevel" TEXT,
+    ADD COLUMN "readinessScore" DOUBLE PRECISION;
 
--- CreateTable
-CREATE TABLE "User" (
-    "id" TEXT NOT NULL,
-    "name" TEXT,
-    "email" TEXT NOT NULL,
-    "schedule" TEXT,
-    "budget" DOUBLE PRECISION,
-    "livingSpace" TEXT,
-    "activityLevel" TEXT,
-    "readinessScore" DOUBLE PRECISION,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
+UPDATE "User" AS u
+SET
+    "schedule" = profile."schedule",
+    "budget" = profile."budget",
+    "livingSpace" = profile."livingSpace",
+    "activityLevel" = profile."activityLevel",
+    "readinessScore" = profile."readinessScore"
+FROM "UserProfile" AS profile
+WHERE profile."userId" = u."id";
 
-    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
-);
+DROP TABLE "UserProfile";
 
--- CreateTable
 CREATE TABLE "Pet" (
     "id" TEXT NOT NULL,
     "externalPetId" TEXT NOT NULL,
@@ -30,48 +29,4 @@ CREATE TABLE "Pet" (
 
     CONSTRAINT "Pet_pkey" PRIMARY KEY ("id")
 );
-
--- CreateTable
-CREATE TABLE "PetFavorite" (
-    "id" TEXT NOT NULL,
-    "userId" TEXT NOT NULL,
-    "externalPetId" TEXT NOT NULL,
-    "petName" TEXT NOT NULL,
-    "species" TEXT NOT NULL,
-    "breed" TEXT,
-    "photoUrl" TEXT,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "PetFavorite_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "CostEstimate" (
-    "id" TEXT NOT NULL,
-    "userId" TEXT NOT NULL,
-    "species" TEXT NOT NULL,
-    "breed" TEXT,
-    "estimated10YearCost" DOUBLE PRECISION NOT NULL,
-    "estimatedWeeklyHours" DOUBLE PRECISION NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "CostEstimate_pkey" PRIMARY KEY ("id")
-);
-
--- CreateIndex
-CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
-
--- CreateIndex
-CREATE INDEX "PetFavorite_userId_idx" ON "PetFavorite"("userId");
-
--- CreateIndex
-CREATE INDEX "CostEstimate_userId_idx" ON "CostEstimate"("userId");
-
--- AddForeignKey
-ALTER TABLE "PetFavorite" ADD CONSTRAINT "PetFavorite_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "CostEstimate" ADD CONSTRAINT "CostEstimate_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
