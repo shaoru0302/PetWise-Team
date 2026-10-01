@@ -17,17 +17,8 @@ model User {
   id            String         @id @default(uuid())
   name          String?
   email         String         @unique
-  profile       UserProfile?
   petFavorites  PetFavorite[]
   costEstimates CostEstimate[]
-  createdAt     DateTime       @default(now())
-  updatedAt     DateTime       @updatedAt
-}
-
-model UserProfile {
-  id              String   @id @default(uuid())
-  userId          String   @unique
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   schedule        String?
   budget          Float?
   livingSpace     String?
@@ -35,6 +26,17 @@ model UserProfile {
   readinessScore  Float?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+model Pet {
+  id            String   @id @default(uuid())
+  externalPetId String
+  petName       String
+  species       String
+  breed         String?
+  photoUrl      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 }
 
 model PetFavorite {
