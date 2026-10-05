@@ -1,5 +1,5 @@
 // PetWise home page. Shows the current dev user, renders the lifestyle
-// profile form
+// profile form, and keeps the health check link for development.
 import { currentUserId } from "@project/auth";
 import ProfileForm from "../components/ProfileForm";
 
@@ -31,6 +31,15 @@ export default async function Home() {
       <section className="rounded-lg border border-neutral-200 bg-white p-6">
         <h2 className="mb-4 text-xl font-semibold">Lifestyle Profile</h2>
         <ProfileForm />
+      </section>
+
+      <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+        <a
+          href="/api/health"
+          className="text-blue-600 underline underline-offset-2 hover:text-blue-800"
+        >
+          Check health &rarr;
+        </a>
       </section>
       
     </main>

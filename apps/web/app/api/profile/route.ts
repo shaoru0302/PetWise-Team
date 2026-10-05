@@ -1,5 +1,5 @@
-// Todos list/create API. The full path from HTTP request to database:
-// identity check, Zod validation, scoped query, mapped errors.
+// Profile API. Handles authentication, Zod validation,
+// profile queries, and mapped error responses.
 
 import { currentUserId } from "@project/auth";
 import { CreateUserProfile, createUserProfile, getUserProfile, UpdateUserProfile, updateUserProfile } from "@project/domain";
@@ -65,6 +65,14 @@ export async function PATCH(req: Request) {
     return Response.json(
       { error: { code: "VALIDATION", message: parsed.error.issues[0]?.message ?? "Invalid input" } },
       { status: 400 }
+    );
+  }
+
+  const existingProfile = await getUserProfile(userId);
+  if (!existingProfile) {
+    return Response.json(
+      { error: { code: "NOT_FOUND", message: "Profile not found", }, },
+      { status: 404 }
     );
   }
 
