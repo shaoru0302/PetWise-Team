@@ -9,9 +9,11 @@ beforeAll(async () => {
   process.env.PGLITE_DATA_DIR = "memory://";
   delete process.env.DATABASE_URL;
 
-  const route = await import("../../apps/web/app/api/profile/route");
-  patchProfileForUser = route.patchProfileForUser;
-}, 30000);
+  const profilePatch = await import(
+  "../../apps/web/app/api/profile/patch-profile"
+);
+
+patchProfileForUser = profilePatch.patchProfileForUser; }, 30000);
 
 describe("PATCH /api/profile", () => {
   it("returns 404 NOT_FOUND when the current user does not exist", async () => {
