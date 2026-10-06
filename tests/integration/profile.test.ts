@@ -1,0 +1,47 @@
+import { beforeAll, describe, expect, it } from "vitest";
+
+let patchProfileForUser: (
+  req: Request,
+  userId: string
+) => Promise<Response>;
+
+beforeAll(async () => {
+  process.env.PGLITE_DATA_DIR = "memory://";
+  delete process.env.DATABASE_URL;
+
+  const route = await import("../../apps/web/app/api/profile/route");
+  patchProfileForUser = route.patchProfileForUser;
+}, 30000);
+
+describe("PATCH /api/profile", () => {
+  it("returns 404 NOT_FOUND when the current user does not exist", async () => {
+    const request = new Request("http://localhost/api/profile", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        schedule: "Flexible",
+        budget: 150.25,
+        livingSpace: "Apartment",
+        activityLevel: "Moderate",
+      }),
+    });
+
+    const response = await patchProfileForUser(
+      request,
+      "missing-profile-user"
+    );
+
+    const body = await response.json();
+
+    expect(response.status).toBe(404);
+
+    expect(body).toEqual({
+      error: {
+        code: "NOT_FOUND",
+        message: "Profile not found",
+      },
+    });
+  });
+});

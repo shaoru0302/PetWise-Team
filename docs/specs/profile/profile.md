@@ -19,8 +19,9 @@ and activity level to support future pet recommendations.
 ## Behavior
 
 - `GET /api/profile` returns the current user's profile.
-- `POST /api/profile` creates profile data.
-- `PATCH /api/profile` updates an existing profile.
+- `POST /api/profile` remains available as part of the existing API contract.
+- `PATCH /api/profile` updates lifestyle profile data for an existing user.
+- The current `ProfileForm` assumes the user was already created by the signup/account flow and uses `PATCH` only.
 - Invalid JSON returns `400 BAD_JSON`.
 - Invalid input returns `400 VALIDATION`.
 - Updating a missing profile returns `404 NOT_FOUND`.
@@ -96,8 +97,11 @@ stateDiagram-v2
 - Network errors are caught so the form does not remain stuck in
   `submitting`.
 - Authentication currently uses the starter development user.
-- The final separation between account signup, lifestyle profile, and user settings
-  is still being decided.
+- User/account creation belongs to the signup/account flow.
+- The lifestyle `ProfileForm` assumes the current user already exists and
+  updates lifestyle fields with `PATCH`.
+- `POST /api/profile` is retained for the existing API contract but is not
+  used by the current `ProfileForm`.
 
 ## Out of scope
 

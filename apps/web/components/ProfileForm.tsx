@@ -13,7 +13,6 @@ export default function ProfileForm() {
   const [livingSpace, setLivingSpace] = useState("");
   const [activityLevel, setActivityLevel] = useState("");
 
-  const [hasProfile, setHasProfile] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -45,7 +44,6 @@ export default function ProfileForm() {
         const data = await response.json();
 
         if (data.profile) {
-          setHasProfile(true);
           setSchedule(data.profile.schedule ?? "");
           setBudget(
             data.profile.budget !== null &&
@@ -79,7 +77,7 @@ export default function ProfileForm() {
 
     try {
       const response = await fetch("/api/profile", {
-        method: hasProfile ? "PATCH" : "POST",
+        method: "PATCH",
         headers: {
           "Content-Type": "application/json",
         },
@@ -104,8 +102,7 @@ export default function ProfileForm() {
       }
 
       // Transition: submitting -> success
-      // for POST 201 or PATCH 200.
-      setHasProfile(true);
+      // for PATCH 200.
       setStatus("success");
 
       // Refresh Server Components that depend on profile data.
@@ -211,11 +208,7 @@ export default function ProfileForm() {
         disabled={!isComplete || status === "submitting"}
         className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        {status === "submitting"
-          ? "Saving..."
-          : hasProfile
-            ? "Update Profile"
-            : "Save Profile"}
+        {status === "submitting" ? "Saving..." : "Update Profile"}
       </button>
 
       {status === "success" && (
