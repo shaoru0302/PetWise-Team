@@ -1,8 +1,9 @@
-// Todos list/create API. The full path from HTTP request to database:
-// identity check, Zod validation, scoped query, mapped errors.
+// Profile API. Handles authentication, Zod validation,
+// profile queries, and mapped error responses.
 
 import { currentUserId } from "@project/auth";
-import { CreateUserProfile, createUserProfile, getUserProfile, UpdateUserProfile, updateUserProfile } from "@project/domain";
+import { CreateUserProfile, createUserProfile, getUserProfile } from "@project/domain";
+import { patchProfileForUser } from "./patch-profile";
 
 export const dynamic = "force-dynamic";
 
@@ -50,24 +51,5 @@ export async function PATCH(req: Request) {
   const userId = await currentUserId();
   if (!userId) return unauthenticated();
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return Response.json(
-      { error: { code: "BAD_JSON", message: "Body must be valid JSON" } },
-      { status: 400 }
-    );
-  }
-
-  const parsed = UpdateUserProfile.safeParse(body);
-  if (!parsed.success) {
-    return Response.json(
-      { error: { code: "VALIDATION", message: parsed.error.issues[0]?.message ?? "Invalid input" } },
-      { status: 400 }
-    );
-  }
-
-  const profile = await updateUserProfile(userId, parsed.data);
-  return Response.json({ profile }, { status: 200 });
+  return patchProfileForUser(req, userId);
 }
