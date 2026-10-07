@@ -2,7 +2,7 @@
 // profile queries, and mapped error responses.
 
 import { currentUserId } from "@project/auth";
-import { CreateUserProfile, createUserProfile, getUserProfile, UpdateUserProfile, updateUserProfile } from "@project/domain";
+import { CreateUserProfile, createUserProfile, getUserProfile } from "@project/domain";
 import { patchProfileForUser } from "./patch-profile";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +46,6 @@ export async function POST(req: Request) {
   const profile = await createUserProfile(userId, parsed.data);
   return Response.json({ profile }, { status: 201 });
 }
-
 
 export async function PATCH(req: Request) {
   const userId = await currentUserId();

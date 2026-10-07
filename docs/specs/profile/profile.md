@@ -12,9 +12,12 @@ and activity level to support future pet recommendations.
 ## Where it lives
 
 - `apps/web/app/api/profile/route.ts`
+- `apps/web/app/api/profile/patch-profile.ts`
 - `apps/web/components/ProfileForm.tsx`
 - `apps/web/app/page.tsx`
 - `packages/domain/src/schemas/profile.ts`
+- `packages/domain/src/queries/profile.ts`
+- `tests/integration/profile.test.ts`
 
 ## Behavior
 
@@ -49,11 +52,15 @@ Run:
 
 ```bash
 pnpm dev
-
 ```
-
 Then verify that the profile form can save a valid update and shows an error
 when the budget is `-1`.
+
+Run the integration test:
+
+```bash
+pnpm test:integration
+```
 
 ## UI states
 
