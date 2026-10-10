@@ -1,7 +1,5 @@
-// PetWise home page. Shows the current dev user, renders the lifestyle
-// profile form, and keeps the health check link for development.
+// PetWise home page. Simple landing page for the app shell.
 import { currentUserId } from "@project/auth";
-import ProfileForm from "../components/ProfileForm";
 
 export const dynamic = "force-dynamic";
 
@@ -10,27 +8,28 @@ export default async function Home() {
 
   return (
     <main className="space-y-8">
-      <header>
-        <h1 className="text-2xl font-bold">PetWise</h1>
+      <header className="space-y-3">
+        <p className="text-sm font-medium uppercase tracking-[0.12em] text-blue-600">
+          PetWise
+        </p>
+        <h1 className="text-3xl font-bold text-neutral-900">Welcome home</h1>
         <p className="text-sm text-neutral-500">
           Signed in as{" "}
-          <code className="rounded bg-neutral-100 px-1">
-            {userId}
-          </code>{" "}
+          <code className="rounded bg-neutral-100 px-1">{userId}</code>{" "}
           (dev identity stub — real auth arrives in Week 8)
         </p>
       </header>
 
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
         <p className="mb-4 text-neutral-600">
-          Complete your lifestyle profile to help PetWise understand your
-          schedule, budget, living space, and activity level.
+          Start by completing your profile so PetWise can recommend the right care plan for your pets.
         </p>
-      </section>
-
-      <section className="rounded-lg border border-neutral-200 bg-white p-6">
-        <h2 className="mb-4 text-xl font-semibold">Lifestyle Profile</h2>
-        <ProfileForm />
+        <a
+          href="/profile"
+          className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        >
+          Go to profile
+        </a>
       </section>
 
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
@@ -41,7 +40,6 @@ export default async function Home() {
           Check health &rarr;
         </a>
       </section>
-      
     </main>
   );
 }
