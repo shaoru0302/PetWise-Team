@@ -31,7 +31,7 @@ export default function ProfileForm() {
       status === "error"
       ? status
       : isComplete
-        ? "All fileds Completed"
+        ? "All fields completed"
         : "Please complete the missing fields";
 
   useEffect(() => {
@@ -254,15 +254,26 @@ export default function ProfileForm() {
       </button>
 
       {status === "success" && (
-        <p role="status"
-          className="rounded-xl border border-[#C6DEFA] bg-[#C6DEFA]/40 px-4 py-3 text-sm text-[#365d78]">
-          Profile saved successfully.
-        </p>
+        <div className="space-y-3">
+          <p role="status"
+            className="rounded-xl border border-[#C6DEFA] bg-[#C6DEFA]/40 px-4 py-3 text-sm text-[#365d78]"
+          >
+            Profile saved successfully.
+          </p>
+
+          <a
+            href="/pets"
+            className="inline-flex w-full items-center justify-center rounded-xl border border-[#3F6F91] px-4 py-3 text-base font-semibold text-[#3F6F91] transition hover:bg-[#C6DEFA]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F6F91]"
+          >
+            View matching pets →
+          </a>
+        </div>
       )}
 
       {status === "error" && (
         <p role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
           {errorMessage}
         </p>
       )}
