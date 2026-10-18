@@ -27,12 +27,12 @@ export default function ProfileForm() {
   // Map the component to the five visible states in the state diagram.
   const visualState =
     status === "submitting" ||
-    status === "success" ||
-    status === "error"
+      status === "success" ||
+      status === "error"
       ? status
       : isComplete
-        ? "ready"
-        : "empty";
+        ? "All fileds Completed"
+        : "Please complete the missing fields";
 
   useEffect(() => {
     async function loadProfile() {
@@ -126,99 +126,143 @@ export default function ProfileForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "1rem",
-        maxWidth: 420,
-      }}
-    >
-      <p style={{ fontSize: "0.875rem", color: "#171515" }}>
-        Current state: <strong>{visualState}</strong>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <p className="text-xs text-neutral-500">
+        Current state:{" "}
+        <strong className="font-medium text-neutral-700">{visualState}</strong>
       </p>
 
-      <div>
-        <label style={{ display: "block", marginBottom: 4 }}>
-          Schedule
-          <input
-            type="text"
-            value={schedule}
-            disabled={status === "submitting"}
-            onChange={(e) => {
-              setSchedule(e.target.value);
-              handleEdit();
-            }}
-            className="w-full rounded-lg border border-neutral-400 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
-          />
+      <div className="space-y-2">
+        <label
+          htmlFor="schedule"
+          className="block text-sm font-semibold text-neutral-800"
+        >
+          Daily Schedule
         </label>
+
+        <select
+          id="schedule"
+          value={schedule}
+          disabled={status === "submitting"}
+          onChange={(e) => {
+            setSchedule(e.target.value);
+            handleEdit();
+          }}
+          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+        >
+          <option value="">Select your schedule</option>
+          <option value="Flexible">Flexible</option>
+          <option value="Mostly Home">Mostly at home</option>
+          <option value="Away 4-8 Hours">Away 4–8 hours</option>
+          <option value="Away 8+ Hours">Away 8+ hours</option>
+        </select>
+
+        <p className="text-xs leading-5 text-neutral-500">
+          How much time are you usually able to spend at home?
+        </p>
       </div>
 
-      <div>
-        <label style={{ display: "block", marginBottom: 4 }}>
-          Monthly Budget ($)
-          <input
-            type="number"
-            value={budget}
-            disabled={status === "submitting"}
-            onChange={(e) => {
-              setBudget(e.target.value);
-              handleEdit();
-            }}
-            className="w-full rounded-lg border border-neutral-400 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
-          />
+      <div className="space-y-2">
+        <label
+          htmlFor="budget"
+          className="block text-sm font-semibold text-neutral-800"
+        >
+          Monthly Budget for Pet Care
         </label>
+
+        <select
+          id="budget"
+          value={budget}
+          disabled={status === "submitting"}
+          onChange={(e) => {
+            setBudget(e.target.value);
+            handleEdit();
+          }}
+          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+        >
+          <option value="">Select your monthly budget</option>
+          <option value="50">$50</option>
+          <option value="100">$100</option>
+          <option value="150">$150</option>
+          <option value="200">$200</option>
+          <option value="300">$300+</option>
+        </select>
+
+        <p className="text-xs leading-5 text-neutral-500">
+          Estimated monthly budget for food, routine care, and other pet expenses.
+        </p>
       </div>
 
-      <div>
-        <label style={{ display: "block", marginBottom: 4 }}>
+      <div className="space-y-2">
+        <label
+          htmlFor="livingSpace"
+          className="block text-sm font-semibold text-neutral-800"
+        >
           Living Space
-          <input
-            type="text"
-            value={livingSpace}
-            disabled={status === "submitting"}
-            onChange={(e) => {
-              setLivingSpace(e.target.value);
-              handleEdit();
-            }}
-            className="w-full rounded-lg border border-neutral-400 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
-          />
         </label>
+        <select
+          id="livingSpace"
+          value={livingSpace}
+          disabled={status === "submitting"}
+          onChange={(e) => {
+            setLivingSpace(e.target.value);
+            handleEdit();
+          }}
+          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+        >
+          <option value="">Select your living space</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Condo">Condo</option>
+          <option value="Small House">Small House</option>
+          <option value="Large House">Large House</option>
+        </select>
       </div>
 
-      <div>
-        <label style={{ display: "block", marginBottom: 4 }}>
+      <div className="space-y-2">
+        <label
+          htmlFor="activityLevel"
+          className="block text-sm font-semibold text-neutral-800"
+        >
           Activity Level
-          <input
-            type="text"
-            value={activityLevel}
-            disabled={status === "submitting"}
-            onChange={(e) => {
-              setActivityLevel(e.target.value);
-              handleEdit();
-            }}
-            className="w-full rounded-lg border border-neutral-400 px-3 py-2 text-sm focus:border-blue-400 focus:outline-none"
-          />
         </label>
+        <select
+          id="activityLevel"
+          value={activityLevel}
+          disabled={status === "submitting"}
+          onChange={(e) => {
+            setActivityLevel(e.target.value);
+            handleEdit();
+          }}
+          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+        >
+          <option value="">Select your activity level</option>
+          <option value="Low">Low</option>
+          <option value="Moderate">Moderate</option>
+          <option value="High">High</option>
+        </select>
+        <p className="text-xs leading-5 text-neutral-500">
+          How active are you in your daily life?
+        </p>
       </div>
 
       <button
         type="submit"
         disabled={!isComplete || status === "submitting"}
-        className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full rounded-xl bg-[#3F6F91] px-4 py-3 text-base font-semibold text-white shadow-sm transition hover:bg-[#315A77] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F6F91] disabled:cursor-not-allowed disabled:bg-[#C6DEFA]"
       >
-        {status === "submitting" ? "Saving..." : "Update Profile"}
+        {status === "submitting" ? "Saving..." : "Save Profile"}
       </button>
 
       {status === "success" && (
-        <p style={{ color: "green", margin: 0 }}>
+        <p role="status"
+          className="rounded-xl border border-[#C6DEFA] bg-[#C6DEFA]/40 px-4 py-3 text-sm text-[#365d78]">
           Profile saved successfully.
         </p>
       )}
 
       {status === "error" && (
-        <p style={{ color: "red", margin: 0 }}>
+        <p role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {errorMessage}
         </p>
       )}
