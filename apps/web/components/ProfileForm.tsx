@@ -140,8 +140,16 @@ export default function ProfileForm() {
           Daily Schedule
         </label>
 
+        <p
+          id="schedule-desc"
+          className="text-xs leading-5 text-neutral-500"
+        >
+          How much time are you usually able to spend at home?
+        </p>
+
         <select
           id="schedule"
+          aria-describedby="schedule-desc"
           value={schedule}
           disabled={status === "submitting"}
           onChange={(e) => {
@@ -156,10 +164,6 @@ export default function ProfileForm() {
           <option value="Away 4-8 Hours">Away 4–8 hours</option>
           <option value="Away 8+ Hours">Away 8+ hours</option>
         </select>
-
-        <p className="text-xs leading-5 text-neutral-500">
-          How much time are you usually able to spend at home?
-        </p>
       </div>
 
       <div className="space-y-2">
@@ -170,8 +174,16 @@ export default function ProfileForm() {
           Monthly Budget for Pet Care
         </label>
 
+        <p
+          id="budget-desc"
+          className="text-xs leading-5 text-neutral-500"
+        >
+          Estimated monthly budget for food, routine care, and other pet expenses.
+        </p>
+
         <select
           id="budget"
+          aria-describedby="budget-desc"
           value={budget}
           disabled={status === "submitting"}
           onChange={(e) => {
@@ -187,10 +199,6 @@ export default function ProfileForm() {
           <option value="200">$200</option>
           <option value="300">$300+</option>
         </select>
-
-        <p className="text-xs leading-5 text-neutral-500">
-          Estimated monthly budget for food, routine care, and other pet expenses.
-        </p>
       </div>
 
       <div className="space-y-2">
@@ -200,8 +208,17 @@ export default function ProfileForm() {
         >
           Living Space
         </label>
+
+        <p
+          id="living-space-desc"
+          className="text-xs leading-5 text-neutral-500"
+        >
+          What type of home do you currently live in?
+        </p>
+
         <select
           id="livingSpace"
+          aria-describedby="living-space-desc"
           value={livingSpace}
           disabled={status === "submitting"}
           onChange={(e) => {
@@ -225,8 +242,17 @@ export default function ProfileForm() {
         >
           Activity Level
         </label>
+
+        <p
+          id="activity-level-desc"
+          className="text-xs leading-5 text-neutral-500"
+        >
+          How active are you in your daily life?
+        </p>
+
         <select
           id="activityLevel"
+          aria-describedby="activity-level-desc"
           value={activityLevel}
           disabled={status === "submitting"}
           onChange={(e) => {
@@ -240,9 +266,6 @@ export default function ProfileForm() {
           <option value="Moderate">Moderate</option>
           <option value="High">High</option>
         </select>
-        <p className="text-xs leading-5 text-neutral-500">
-          How active are you in your daily life?
-        </p>
       </div>
 
       <button
