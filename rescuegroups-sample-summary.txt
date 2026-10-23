@@ -1,0 +1,30 @@
+RescueGroups API Sample Summary
+
+Total animals: 100
+
+Species:
+52 Dogs
+46 Cats
+1 Horse
+1 Rabbit
+
+Field coverage:
+ageGroup: 90/100
+sizeGroup: 77/100
+activityLevel: 47/100
+energyLevel: 35/100
+
+Included related data:
+breeds: 50
+colors: 30
+locations: 65
+orgs: 64
+patterns: 10
+pictures: 559
+species: 4
+statuses: 1
+
+Notes:
+- Some matching fields are missing for many animals.
+- Matching logic should allow partial data/fallbacks.
+- The available endpoint returned 1 horse and 1 rabbit, so PetWise should explicitly filter for dogs and cats if needed.
