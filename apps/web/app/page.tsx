@@ -1,5 +1,6 @@
 // PetWise home page. Simple landing page for the app shell.
 import { currentUserId } from "@project/auth";
+import Navbar from "../components/common/Navbar";
 
 export const dynamic = "force-dynamic";
 
@@ -7,8 +8,8 @@ export default async function Home() {
   const userId = await currentUserId();
 
   return (
-    <main className="space-y-8">
-      <header className="space-y-3">
+    <main className="space-y-8">      
+      {/* <header className="space-y-3">
         <p className="text-sm font-medium uppercase tracking-[0.12em] text-blue-600">
           PetWise
         </p>
@@ -18,7 +19,8 @@ export default async function Home() {
           <code className="rounded bg-neutral-100 px-1 text-neutral-800">{userId}</code>{" "}
           (dev identity stub — real auth arrives in Week 8)
         </p>
-      </header>
+      </header> */}
+      <Navbar></Navbar>
 
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
         <p className="mb-4 text-neutral-700">
