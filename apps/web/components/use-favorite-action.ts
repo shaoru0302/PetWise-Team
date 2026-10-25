@@ -36,11 +36,18 @@ export function useFavoriteAction() {
       const data = await response.json().catch(() => null);
       setError(data?.error?.message ?? "Something went wrong. Please try again.");
     } catch (err) {
-      setError(
-        err instanceof RequestTimeoutError
-          ? "This is taking too long. Please try again."
-          : "Network error. Please try again."
-      );
+      if (err instanceof RequestTimeoutError) {
+        // Giving up waiting says nothing about what the server did: the
+        // request may have been applied. Re-read the list so the screen shows
+        // the truth; retrying is safe (404 on remove and 409 on save count
+        // as done).
+        setError(
+          "This is taking too long, so we reloaded your list. If the pet is still here, try again."
+        );
+        startRefresh(() => router.refresh());
+      } else {
+        setError("Network error. Please try again.");
+      }
     } finally {
       inFlight.current = false;
       setRequesting(false);

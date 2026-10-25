@@ -61,7 +61,7 @@ it later without searching again, and removing one keeps the list honest.
 | List (read) | has data | One card per favorite, newest first |
 | Remove (write) | idle | **Remove** button enabled |
 | Remove (write) | pending | Button disabled, label "Removing…"; the card stays visible |
-| Remove (write) | failed | Card stays; inline `role="alert"` message; **Remove** enabled again (retry) |
+| Remove (write) | failed | Card stays; inline `role="alert"` message; **Remove** enabled again (retry). After a timeout the list is also refetched, so a removal that went through still disappears |
 | Remove (write) | done | Card disappears after the refresh; if it was the last one, the empty state shows |
 
 ```mermaid
@@ -69,7 +69,7 @@ stateDiagram-v2
     [*] --> idle
     idle --> pending: click Remove
     pending --> done: 200, or 404 (already gone)
-    pending --> failed: 5xx, network error, or 10 s timeout
+    pending --> failed: 5xx, network error, or 10 s timeout (timeout also refetches the list)
     failed --> pending: retry
     done --> [*]
 ```
@@ -95,6 +95,7 @@ stateDiagram-v2
 | User has no favorites | `/favorites` shows the empty state with **Browse pets** |
 | Server stopped, click Remove | Card stays, error message shown, button usable again |
 | Double-click **Remove**, or Enter twice | exactly one `DELETE` is sent |
+| `DELETE` takes over 10 s but the server applies it | timeout message, list refetched, the card is gone |
 
 ## Verify
 
@@ -120,6 +121,10 @@ Then, on `/favorites` with at least one saved pet:
   treats it as success because the user's intent (the favorite is gone) is met.
 - Requests time out after 10 s on the client (`AbortController`) so a request
   that never returns becomes the error state, not a permanent "Removing…".
+  A timeout only means the client stopped waiting; the server may still apply
+  the request. So on timeout the screen refetches the list to show what
+  actually happened, and retrying is safe because a repeated remove (`404`)
+  or save (`409`) counts as done.
 - Removal is not optimistic: the card stays until the server confirms.
 - `PetFavorite` snapshots the pet and has no foreign key to `Pet`, so a
   favorite survives the pet being re-imported or removed. The card links by
