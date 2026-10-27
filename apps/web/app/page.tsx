@@ -8,18 +8,7 @@ export default async function Home() {
   const userId = await currentUserId();
 
   return (
-    <main className="space-y-8">      
-      {/* <header className="space-y-3">
-        <p className="text-sm font-medium uppercase tracking-[0.12em] text-blue-600">
-          PetWise
-        </p>
-        <h1 className="text-3xl font-bold text-neutral-900">Welcome home</h1>
-        <p className="text-sm text-neutral-600">
-          Signed in as{" "}
-          <code className="rounded bg-neutral-100 px-1 text-neutral-800">{userId}</code>{" "}
-          (dev identity stub — real auth arrives in Week 8)
-        </p>
-      </header> */}
+    <main className="space-y-8">
       <Navbar></Navbar>
 
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
@@ -45,3 +34,4 @@ export default async function Home() {
     </main>
   );
 }
+

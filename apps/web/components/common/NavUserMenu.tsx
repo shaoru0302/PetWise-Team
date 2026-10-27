@@ -4,16 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 
 // Profile navigation options (hidden when logged out)
-export default function NavUserMenu(){
+export default function NavUserMenu({
+    userId,
+}: {
+    userId: string;
+}){
     const [isOpen, setIsOpen] = useState(false);
     return (
-        <>
+        <div className="flex flex-1 items-center justify-end gap-2 relative">
             <Link href="/profile" className="inline-flex items-center justify-center rounded-full border border-gray-300 size-10 bg-purple-100 text-md font-bold">
                 {/* <img src="" alt="" className="object-cover"/> */}
-                <span className="text-md font-bold"> {"U"} </span> 
+                <span className="text-md font-bold"> {userId[0].toUpperCase()} </span> 
             </Link> 
             <button type="button" onClick={()=> setIsOpen((open)=> !open)} className=" inline-flex items-center justify-center gap-1 text-sm font-semibold text-gray-500 px-2 py-1 rounded-md truncate hover:bg-gray-100">
-                {"User"} 
+                {userId} 
                 <svg xmlns="http://w3.org" fill="none" viewBox="0 -1 24 24" strokeWidth="3" stroke="currentColor" className="size-3 text-gray-500">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                 </svg> 
@@ -25,6 +29,6 @@ export default function NavUserMenu(){
                     <Link href="/" className="block rounded-md mx-2 px-2 py-1 text-sm text-red-400 hover:text-white hover:bg-red-400">Sign out</Link>
                 </div>
             )}
-        </>
+        </div>
     );
 }
