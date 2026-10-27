@@ -1,0 +1,51 @@
+RescueGroups API Sample Summary
+
+Total animals: 100
+
+Species:
+52 Dogs
+46 Cats
+1 Horse
+1 Rabbit
+
+PetWise MVP scope: Dogs and Cats only
+
+Selected field coverage:
+ageGroup: 90/100
+sizeGroup: 77/100
+isHousetrained: 61/100
+isCurrentVaccinations: 60/100
+isSpecialNeeds: 53/100
+activityLevel: 47/100
+isCatsOk: 47/100
+isKidsOk: 42/100
+isDogsOk: 38/100
+qualities: 36/100
+energyLevel: 35/100
+adoptionFeeString: 33/100
+exerciseNeeds: 28/100
+groomingNeeds: 22/100
+fenceNeeds: 20/100
+isYardRequired: 19/100
+obedienceTraining: 14/100
+specialNeedsDetails: 5/100
+isMicrochipped: 0/100
+
+Included related data:
+breeds: 50
+colors: 30
+locations: 65
+orgs: 64
+patterns: 10
+pictures: 559
+species: 4
+statuses: 1
+
+Notes:
+- Many matching/detail fields are missing for some animals, so these fields should generally be nullable or optional.
+- PetWise should support partial matching and fallback logic.
+- activityLevel, energyLevel, and exerciseNeeds are related but represent different concepts.
+- adoptionFeeString is a one-time adoption fee, not a monthly care cost.
+- isCurrentVaccinations is vaccination status, not full vaccination history.
+- isMicrochipped was not populated in this sample and should not be relied on for the MVP.
+- PetWise MVP supports Dogs and Cats only, so the import logic should explicitly filter out other species returned by the RescueGroups API.
