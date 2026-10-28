@@ -1,36 +1,63 @@
 // PetWise home page. Simple landing page for the app shell.
 import { currentUserId } from "@project/auth";
+import Link from "next/link";
 import Navbar from "../components/common/Navbar";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
+  // const userId = false; <-- uncomment for logged out experience
   const userId = await currentUserId();
 
   return (
-    <main className="space-y-8">
+    <main className="">
       <Navbar></Navbar>
 
-      <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
-        <p className="mb-4 text-neutral-700">
-          Start by completing your profile so PetWise can recommend the right care plan for your pets.
-        </p>
-        <a
-          href="/profile"
-          className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-        >
-          Go to profile
-        </a>
+      {userId ? // If user is logged in, show welcome back page
+      <section className="max-w-3xl space-y-6 mx-auto mt-8">
+        <h1 className="text-3xl font-bold text-gray-700">Welcome back, {userId}!</h1>
+        <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+          <p className="mb-4 text-neutral-700">
+            Start by completing your profile so PetWise can recommend the right care plan for your pets.
+          </p>
+          <a
+            href="/profile"
+            className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            Go to profile
+          </a>
+        </section>
+
+        <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+          <a
+            href="/api/health"
+            className="rounded text-blue-600 underline underline-offset-2 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+          >
+            Check health &rarr;
+          </a>
+        </section>
       </section>
 
-      <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
-        <a
-          href="/api/health"
-          className="rounded text-blue-600 underline underline-offset-2 hover:text-blue-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
-        >
-          Check health &rarr;
-        </a>
+      : // If user is not logged in, show sign up call to action
+
+      <section className="">
+        <div className="max-w-3xl mx-auto py-4 grid grid-cols-2 items-center gap-8">
+          <div className="mx-auto max-w-md text-left p-6">
+            <h1 className="text-4xl font-bold text-balance text-gray-700">
+              Find your perfect companion
+            </h1>
+            <p className="text-gray-500 mt-2 text-wrap block">
+              We match adoptable pets with your lifestyle, so you can find a pet that truly fits you.
+            </p>
+            <div className="flex mt-2 gap-2">
+              <Link href="/" className="text-md font-bold text-white px-4 py-2 rounded-lg bg-blue-500 border border-gray-200 transition-colors hover:bg-blue-600">Get Started</Link>
+              <Link href="/" className="text-md font-bold px-4 py-2 rounded-lg border bg-neutral-50 border-gray-200 transition-colors hover:bg-gray-100">Sign In</Link>
+            </div>
+          </div> 
+          <img className="mx-6 object-cover" src="https://static.vecteezy.com/system/resources/thumbnails/067/613/341/small/adorable-golden-retriever-and-grey-cat-sitting-together-looking-upward-harmony-pet-companions-domestic-animals-happy-pets-canine-feline-friendship-cute-animals-transparent-background-png.png"></img>
+        </div>
       </section>
+      }
     </main>
   );
 }

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-{/* Navigation links */}
+// Navigation links
 const links = [
     { href: "/", label: "Home" },
     { href: "/pets", label: "Pets" },

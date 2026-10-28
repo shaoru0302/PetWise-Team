@@ -7,7 +7,7 @@ export default async function Navbar(){
   const userId = await currentUserId();
 
   return (
-    <header className="border-b border-gray-200">
+    <header className="border-b bg-neutral-50 border-neutral-200">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-6">
 
         {/* Company name */}
