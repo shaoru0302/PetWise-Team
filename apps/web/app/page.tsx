@@ -6,8 +6,8 @@ import Navbar from "../components/common/Navbar";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  // const userId = false; <-- uncomment for logged out experience
-  const userId = await currentUserId();
+  const userId = false; // <-- uncomment for logged out experience
+  //const userId = await currentUserId();
 
   return (
     <main className="">
@@ -38,18 +38,18 @@ export default async function Home() {
         </section>
       </section>
 
-      : // If user is not logged in, show sign up call to action
+      : // If user is not logged in, show sign up CTA
 
       <section className="">
         <div className="max-w-3xl mx-auto py-4 grid grid-cols-2 items-center gap-8">
-          <div className="mx-auto max-w-md text-left p-6">
+          <div className="text-left space-y-2">
             <h1 className="text-4xl font-bold text-balance text-gray-700">
               Find your perfect companion
             </h1>
-            <p className="text-gray-500 mt-2 text-wrap block">
+            <p className="text-gray-500 text-balance">
               We match adoptable pets with your lifestyle, so you can find a pet that truly fits you.
             </p>
-            <div className="flex mt-2 gap-2">
+            <div className="flex gap-2">
               <Link href="/" className="text-md font-bold text-white px-4 py-2 rounded-lg bg-blue-500 border border-gray-200 transition-colors hover:bg-blue-600">Get Started</Link>
               <Link href="/" className="text-md font-bold px-4 py-2 rounded-lg border bg-neutral-50 border-gray-200 transition-colors hover:bg-gray-100">Sign In</Link>
             </div>
