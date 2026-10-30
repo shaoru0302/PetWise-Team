@@ -14,7 +14,7 @@ export default async function Navbar(){
         <Link href="/" className="inline-flex text-xl font-bold"> 🐾 PetWise </Link>
 
         {/* Navigation links */}
-        <NavLinks />
+        {userId && <NavLinks />}
 
         {userId ? // If user is logged in display the user menu
           <NavUserMenu userId={userId}/>

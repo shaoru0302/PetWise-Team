@@ -6,7 +6,7 @@ import Navbar from "../components/common/Navbar";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  // const userId = false; <-- uncomment for logged out experience
+  //const userId = false; //<-- uncomment for logged out experience
   const userId = await currentUserId();
 
   return (
@@ -54,7 +54,7 @@ export default async function Home() {
               <Link href="/" className="text-md font-bold px-4 py-2 rounded-lg border bg-neutral-50 border-gray-200 transition-colors hover:bg-gray-100">Sign In</Link>
             </div>
           </div> 
-          <img className="mx-6 object-cover" src="https://static.vecteezy.com/system/resources/thumbnails/067/613/341/small/adorable-golden-retriever-and-grey-cat-sitting-together-looking-upward-harmony-pet-companions-domestic-animals-happy-pets-canine-feline-friendship-cute-animals-transparent-background-png.png"></img>
+          <img className="mx-6 object-cover" alt="Image of a cat and dog looking at each other." src="https://static.vecteezy.com/system/resources/thumbnails/067/613/341/small/adorable-golden-retriever-and-grey-cat-sitting-together-looking-upward-harmony-pet-companions-domestic-animals-happy-pets-canine-feline-friendship-cute-animals-transparent-background-png.png"></img>
         </div>
       </section>
       }

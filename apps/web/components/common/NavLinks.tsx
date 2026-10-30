@@ -17,7 +17,7 @@ export default function NavLinks(){
     return (
         <nav className="flex items-center gap-4">
             {links.map(({href, label}) => {
-                const isActive = pathname === href;
+                const isActive = pathname === href || (href != "/" && pathname.startsWith(`{$href}/`));
                 return (
                     <Link
                         key={href}
