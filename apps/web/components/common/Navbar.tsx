@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { currentUserId } from "@project/auth";
+import NavUserMenu from "./NavUserMenu";
+import NavLinks from "./NavLinks";
+
+export default async function Navbar(){
+  const userId = await currentUserId();
+
+  return (
+    <header className="border-b bg-neutral-50 border-neutral-200">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-6">
+
+        {/* Company name */}
+        <Link href="/" className="inline-flex text-xl font-bold"> 🐾 PetWise </Link>
+
+        {/* Navigation links */}
+        {userId && <NavLinks />}
+
+        {userId ? // If user is logged in display the user menu
+          <NavUserMenu userId={userId}/>
+        : // If user is not logged in display sign-in/sign-up CTA
+        <div className="flex flex-1 items-center justify-end gap-1">
+          <Link href="/" className="text-sm font-bold px-3 py-1 rounded-md border border-gray-200 hover:bg-gray-50">Sign In</Link>
+          <Link href="/" className="text-sm font-bold text-white px-3 py-2 bg-blue-500 rounded-md border border-gray-200 transition-colors hover:bg-blue-600">Sign Up</Link>
+        </div>
+        }
+      </div>
+    </header>
+  );
+}
