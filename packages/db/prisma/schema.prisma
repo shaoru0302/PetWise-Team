@@ -1,6 +1,4 @@
-// The data model for the entire app. Boilerplate — empty schema with no models.
-// Example branches add their own models, enums, and migrations here.
-
+// The data model for the entire app
 generator client {
   provider        = "prisma-client-js"
   engineType      = "library"
@@ -28,13 +26,20 @@ model User {
   updatedAt       DateTime @updatedAt
 }
 
+enum Sex {
+  Male
+  Female
+}
+
 model Pet {
   id            String   @id @default(uuid())
-  externalPetId String
-  petName       String
-  species       String
+  externalPetId String   @unique
+  name          String?
   breed         String?
-  photoUrl      String?
+  species       String?
+  sex           Sex?
+  description   String?
+  thumbnailUrl  String?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
