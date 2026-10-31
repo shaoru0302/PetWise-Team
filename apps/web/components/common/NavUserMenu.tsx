@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 
+type NavUserMenuProps = {
+    userId: string;
+    signOutAction: (formData: FormData) => void | Promise<void>;
+};
+
 // Profile navigation options (hidden when logged out)
 export default function NavUserMenu({
-    userId,
-}: {
-    userId: string;
-}){
+    userId, signOutAction
+}: NavUserMenuProps){
     const [isOpen, setIsOpen] = useState(false);
     return (
         <div className="flex flex-1 items-center justify-end gap-2 relative">
@@ -23,10 +26,14 @@ export default function NavUserMenu({
                 </svg> 
             </button>
             {isOpen && (
-                <div className="absolute right-0 top-full z-50 mt-1 pt-2 pb-2 w-40 divide-y divide-gray-50 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
+                <div className="absolute right-0 top-full z-50 mt-1 py-2 w-40 divide-y divide-gray-50 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
                     <Link href="/profile" className="block rounded-md mx-2 px-2 py-1 text-sm hover:bg-gray-100">Profile</Link>
                     <Link href="/" className="block rounded-md mx-2 px-2 py-1 text-sm hover:bg-gray-100">Account</Link>
-                    <Link href="/" className="block rounded-md mx-2 px-2 py-1 text-sm text-red-400 hover:text-white hover:bg-red-400">Sign out</Link>
+                    <form className="mx-2" action={signOutAction}> 
+                        <button type="submit" className="block rounded-md w-full cursor-pointer px-2 py-1 text-left text-sm text-red-400 hover:text-white hover:bg-red-400">
+                            Sign out
+                        </button>
+                    </form>
                 </div>
             )}
         </div>
