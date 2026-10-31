@@ -3,33 +3,31 @@ type: infrastructure
 ---
 # Identity — the auth subsystem
 
-Who the current user is, and how every server entry learns it.
+How the web app establishes the current user and exposes authentication.
 
-## Today: the dev identity stub
+## Identity
 
-`packages/auth/` resolves the current user from the `x-user-id` header, then
-`DEV_USER_ID`, then a fallback — **deliberately naive**, and guarded: it throws
-in production unless `ALLOW_DEV_IDENTITY` is set. This is the auth seam's
-local stand-in (see [seams](seams.md)) and a planted lesson.
+- `packages/auth/` configures Auth.js with the Prisma adapter and database sessions.
+- Google and Resend are the configured sign-in providers.
+- `currentUserId()` returns the ID from the current Auth.js session, or `null` when no user is signed in.
+- User identity comes from the session, not a client-supplied user ID.
 
-## Target: session-derived identity, only
+## Auth.js integration
 
-- Auth.js v5 + Prisma adapter, database sessions, GitHub OAuth (one provider).
-- Public surface: landing, /login, /api/health, /api/auth/*. Everything else
-  gated; signed-out API calls get 401, pages redirect to /login.
-- Identity comes from the session **only**. The client never supplies a user
-  id — no header, no param, no dev-only bypass: dev signs in like prod.
-- First sign-in creates the user (name/avatar from GitHub).
+- `GET` and `POST` handlers are exposed at `/api/auth/[...nextauth]`.
+- The session callback adds the database user ID to `session.user.id`.
+- Server code can use `auth()`, `signIn()`, and `signOut()` through `@project/auth`.
 
-The swap from stub to sessions is epic work — a `sign-in` ticket in the
-app's feature epic executes it against this contract.
+## Authorization
+
+- API handlers that require an authenticated user check `currentUserId()` and return `401` when it is `null`.
+- Page access is handled by each page; there is no global middleware gate.
 
 ## Constraints & decisions
 
-- One provider (GitHub); more is out of scope.
-- After the swap, the string `x-user-id` appears nowhere in the codebase.
-- Roles/admin, account deletion + export: future work with a privacy doc.
+- Sessions use the database through the Prisma adapter.
+- Changes to providers or session behavior are made in `packages/auth/src/auth.ts`.
 
 ## Key decisions
 
-- [ADR-0003](../adr/0003-dev-identity-stub.md) — why the stub exists and how it's guarded.
+- [ADR-0003](../adr/0003-dev-identity-stub.md) records the rationale for the previous development identity stub.
