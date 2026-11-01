@@ -1,13 +1,14 @@
 // PetWise home page. Simple landing page for the app shell.
 import { currentUserId } from "@project/auth";
+import { getUserProfile } from "@project/domain";
 import Link from "next/link";
 import Navbar from "../components/common/Navbar";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  //const userId = false; //<-- uncomment for logged out experience
   const userId = await currentUserId();
+  const user = userId ? await getUserProfile(userId) : null;
 
   return (
     <main className="">
@@ -15,7 +16,7 @@ export default async function Home() {
 
       {userId ? // If user is logged in, show welcome back page
       <section className="max-w-3xl space-y-6 mx-auto mt-8">
-        <h1 className="text-3xl font-bold text-gray-700">Welcome back, {userId}!</h1>
+        <h1 className="text-3xl font-bold text-gray-700">Welcome back, {user?.name?.trim()}!</h1>
         <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
           <p className="mb-4 text-neutral-700">
             Start by completing your profile so PetWise can recommend the right care plan for your pets.

@@ -4,23 +4,30 @@ import { useState } from "react";
 import Link from "next/link";
 
 type NavUserMenuProps = {
-    userId: string;
+    userName: string | null;
+    userImage: string | null;
     signOutAction: (formData: FormData) => void | Promise<void>;
 };
 
 // Profile navigation options (hidden when logged out)
 export default function NavUserMenu({
-    userId, signOutAction
+    userName, userImage, signOutAction
 }: NavUserMenuProps){
     const [isOpen, setIsOpen] = useState(false);
+    const displayName = userName?.trim() || "User";
+    const initial = displayName[0].toUpperCase();
+
     return (
         <div className="flex flex-1 items-center justify-end gap-2 relative">
-            <Link href="/profile" className="inline-flex items-center justify-center rounded-full border border-gray-300 size-10 bg-purple-100 text-md font-bold">
-                {/* <img src="" alt="" className="object-cover"/> */}
-                <span className="text-md font-bold"> {userId[0].toUpperCase()} </span> 
+            <Link href="/profile" className="inline-flex overflow-hidden items-center justify-center rounded-full border border-gray-300 size-10 bg-purple-100 text-md font-bold">
+                {userImage ? (
+                    <img src={userImage} alt="" className="object-cover "/>
+                ) : (
+                <span className="text-md font-bold"> {initial} </span> 
+                )}
             </Link> 
             <button type="button" onClick={()=> setIsOpen((open)=> !open)} className=" inline-flex items-center justify-center gap-1 text-sm font-semibold text-gray-500 px-2 py-1 rounded-md truncate hover:bg-gray-100">
-                {userId} 
+                {displayName} 
                 <svg xmlns="http://w3.org" fill="none" viewBox="0 -1 24 24" strokeWidth="3" stroke="currentColor" className="size-3 text-gray-500">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                 </svg> 
