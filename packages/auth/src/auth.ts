@@ -6,7 +6,9 @@ import Resend from "next-auth/providers/resend";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(prisma),
-  providers: [Google, Resend],
+  providers: [Google, Resend({
+    from: "PetWise <onboarding@resend.dev>",
+  })],
   session: { strategy: "database" },
   callbacks: {
     session({ session, user }) {

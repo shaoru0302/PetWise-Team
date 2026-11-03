@@ -23,8 +23,8 @@ export default async function Navbar(){
           <NavUserMenu userName={user?.name ?? null} userImage={user?.image ?? null} signOutAction={async () => {"use server"; await signOut({ redirectTo: "/"});}}/>
         : // If user is not logged in display sign-in/sign-up CTA
         <div className="flex flex-1 items-center justify-end gap-1">
-          <Link href="/login" className="text-sm font-bold px-3 py-1 rounded-md border border-gray-200 hover:bg-gray-50">Sign In</Link>
-          <Link href="/login" className="text-sm font-bold text-white px-3 py-2 bg-blue-500 rounded-md border border-gray-200 transition-colors hover:bg-blue-600">Sign Up</Link>
+          <Link href="/signin" className="text-sm font-medium px-4 py-2 rounded-lg border border-gray-300 shadow-xs hover:bg-gray-50">Sign In</Link>
+          {/* <Link href="/signin" className="text-sm font-bold text-white px-3 py-2 bg-blue-500 rounded-md border border-gray-200 transition-colors hover:bg-blue-600">Sign Up</Link> */}
         </div>
         }
       </div>
