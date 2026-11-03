@@ -1,7 +1,7 @@
 import Navbar from "@/components/common/Navbar";
 import { signIn } from "@project/auth";
 
-export default async function Login(){
+export default async function Signin(){
 
     // Calls signIn function depending on which sign in provider the user chooses.
     const signInWithGoogle = async () => {
