@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function FavoritesPage() {
   const userId = await currentUserId();
-  const favorites = await listFavorites(userId);
+  const favorites = userId ? await listFavorites(userId) : [];
 
   if (favorites.length === 0) {
     return (

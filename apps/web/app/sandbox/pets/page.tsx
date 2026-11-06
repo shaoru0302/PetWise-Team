@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function SandboxPetsPage() {
   const userId = await currentUserId();
-  const favorites = await listFavorites(userId);
+  const favorites = userId ? await listFavorites(userId) : [];
   const favoriteIdByPet = new Map(favorites.map((f) => [f.externalPetId, f.id]));
 
   return (

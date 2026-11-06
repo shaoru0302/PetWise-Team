@@ -1,8 +1,7 @@
-# @project/auth — identity / auth
+# @project/auth — authentication / identity
 
-The "who is the current user?" logic. Currently a deliberately naive dev stub.
-In Week 8 it's replaced with real authentication shared across the web app
-and the worker.
+The authentication and identity layer for the web app, powered by Auth.js and
+Prisma-backed database sessions.
 
 ## Public API
 
@@ -10,30 +9,28 @@ All exports come from `src/index.ts`:
 
 | Export | What it does |
 |---|---|
-| `currentUserId()` | Returns the current user's ID. Reads from `x-user-id` request header, then `DEV_USER_ID` env var, then falls back to `demo-user`. |
+| `currentUserId()` | Returns the signed-in user's ID, or `null` when there is no session. |
+| `auth()` | Reads the current Auth.js session. |
+| `handlers` | Auth.js route handlers. |
+| `signIn()` | Starts a configured sign-in flow. |
+| `signOut()` | Signs out the current user. |
+
+## Authentication setup
+
+`src/auth.ts` configures Auth.js with:
+
+- Google and Resend sign-in providers
+- The Prisma adapter for user and session persistence
+- Database-backed sessions
+- A session callback that exposes the user ID as `session.user.id`
+
+`currentUserId()` calls `auth()` and returns the session user's ID, or `null`
+if the session or user ID is unavailable. Identity is derived from the session;
+callers should not trust a user ID supplied by the client.
 
 ## Dependencies
 
-- `next` — for `next/headers` (the dev stub reads the HTTP request's headers)
-
-## Consumers
-
-- `apps/web` — via `@project/auth`
-
-## The dev stub
-
-```ts
-currentUserId()
-  1. x-user-id request header (if present)
-  2. DEV_USER_ID env var (if set)
-  3. "demo-user" (created by the seed script)
-```
-
-In development, this trusts the client to say who they are. That's intentional.
-Week 8 replaces it with real auth (OAuth, JWTs, middleware) that works for both
-the web app and the worker.
-
-## Disabled in production
-
-The dev stub throws if `NODE_ENV === "production"` unless `ALLOW_DEV_IDENTITY` is
-set. Real auth in Week 8 removes this guard.
+- `next-auth` — Auth.js configuration and session handling
+- `@auth/prisma-adapter` — Prisma persistence for Auth.js
+- `@project/db` — shared Prisma client
+- `next` — Next.js server integration
