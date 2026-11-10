@@ -15,6 +15,7 @@ COPY . .
 RUN pnpm install --frozen-lockfile
 RUN pnpm prisma:generate
 RUN pnpm --filter @project/web build
+RUN mkdir -p /app/apps/web/public
 
 
 FROM node:24-bookworm-slim AS runner
