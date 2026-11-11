@@ -1,0 +1,59 @@
+import fs from "node:fs";
+import path from "node:path";
+import { prisma } from "../src/index";
+
+type PetSeed = {
+  externalPetId: string;
+  name: string | null;
+  breed: string | null;
+  species: string | null;
+  sex: "Male" | "Female" | null;
+  description: string | null;
+  thumbnailUrl: string | null;
+};
+
+const filePath = path.resolve(
+  "prisma/data/pets.json",
+);
+
+const pets = JSON.parse(
+  fs.readFileSync(filePath, "utf8"),
+) as PetSeed[];
+
+async function main() {
+  for (const pet of pets) {
+    await prisma.pet.upsert({
+      where: {
+        externalPetId: pet.externalPetId,
+      },
+      update: {
+        name: pet.name,
+        breed: pet.breed,
+        species: pet.species,
+        sex: pet.sex,
+        description: pet.description,
+        thumbnailUrl: pet.thumbnailUrl,
+      },
+      create: {
+        externalPetId: pet.externalPetId,
+        name: pet.name,
+        breed: pet.breed,
+        species: pet.species,
+        sex: pet.sex,
+        description: pet.description,
+        thumbnailUrl: pet.thumbnailUrl,
+      },
+    });
+  }
+
+  console.log(`Seeded ${pets.length} pet records.`);
+}
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });
