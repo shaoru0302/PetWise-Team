@@ -69,7 +69,7 @@ export default async function FavoritesPage() {
 
               <div className="flex items-start gap-2">
                 <a
-                  href={`/pets/${favorite.externalPetId}`}
+                  href={`/petdetails/${favorite.externalPetId}`}
                   className="flex-1 rounded-xl border border-[#3F6F91] px-4 py-2 text-center text-sm font-semibold text-[#3F6F91] transition hover:bg-[#C6DEFA]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F6F91]"
                 >
                   View Details

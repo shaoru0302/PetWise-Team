@@ -39,11 +39,17 @@ export default async function SandboxPetsPage() {
                   />
                 </div>
               </div>
-              <div className="p-4">
+              <div className="space-y-3 p-4">
                 <h2 className="text-lg font-semibold text-neutral-900">{pet.petName}</h2>
                 <p className="text-sm text-neutral-600">
                   {pet.species} · {pet.breed}
                 </p>
+                <a
+                  href={`/petdetails/${pet.externalPetId}`}
+                  className="inline-flex rounded-lg border border-[#3F6F91] px-4 py-2 text-sm font-semibold text-[#3F6F91] transition hover:bg-[#C6DEFA]/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3F6F91]"
+                >
+                  View Details
+                </a>
               </div>
             </li>
           ))}
