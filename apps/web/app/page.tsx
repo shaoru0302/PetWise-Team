@@ -52,6 +52,7 @@ export default async function Home() {
             </p>
             <div className="flex gap-2 mt-3">
               <Link href="/signin" className="text-md font-bold text-white px-4 py-2 rounded-lg bg-blue-500 border border-gray-200 transition-colors hover:bg-blue-600">Get Started</Link>
+              <Link href="/pets" className="text-md font-bold text-gray-700 px-4 py-2 rounded-lg border border-gray-300 bg-white transition-colors hover:bg-gray-100">View Pets</Link>
               {/* <Link href="/signin" className="text-md font-bold px-4 py-2 rounded-lg border bg-neutral-50 border-gray-200 transition-colors hover:bg-gray-100">Sign In</Link> */}
             </div>
           </div> 

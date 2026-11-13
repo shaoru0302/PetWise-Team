@@ -13,16 +13,19 @@ before deciding whether to contact the shelter.
 - `apps/web/app/petdetails/[petId]/page.tsx`
 - `apps/web/app/api/petdetails/[petId]/route.ts`
 - `apps/web/components/PetPhotoCarousel.tsx`
+- `apps/web/lib/mock-pets.ts`
 - `packages/domain/src/queries/pet.ts`
 
 ## Behavior
 
 - `/petdetails/[petId]` loads a pet by its external ID from the database or
-  the shared sandbox mock list.
+  the shared sample pet list.
 - `GET /api/petdetails/[petId]` returns the pet or a `404 NOT_FOUND` error.
 - An unknown pet ID renders the not-found page.
 - The page displays the pet name, species, breed, sex, and description when
   those fields are available.
+- The page decodes HTML entities in descriptions and renders the result as
+  text, not markup.
 - The page displays age and size when available, or “Not Provided” otherwise.
 - The current user's favorite record is looked up by user ID and pet external
   ID; other users' favorites are not exposed.
@@ -79,7 +82,7 @@ verify the JSON endpoint.
   photos requires local UI state.
 - The current Pet model stores one thumbnail URL; a multi-photo API or schema
   change is needed before the carousel can display a gallery of backend photos.
-- Mock pets are a fallback for sandbox IDs so the browse-to-detail flow can be
+- Mock pets are a fallback for sample IDs so the browse-to-detail flow can be
   tried before those pets are stored in the database.
 - Monthly costs are estimates derived from mock pet attributes and are not
   persisted in the database yet.

@@ -1,5 +1,3 @@
-// Stand-in pets for the sandbox browse page, until the real Pet table and
-// /pets exist. Same fields a favorite snapshots.
 export const MOCK_PETS = [
   {
     externalPetId: "sandbox-buddy",
@@ -8,7 +6,8 @@ export const MOCK_PETS = [
     breed: "Golden Retriever Mix",
     age: "2 years",
     size: "Medium (40 lbs)",
-    description: "Buddy is a friendly, energetic dog who loves people and outdoor adventures.",
+    description:
+      "Buddy is a friendly, energetic dog who loves people and outdoor adventures.",
     photoUrl: null,
   },
   {
@@ -18,7 +17,8 @@ export const MOCK_PETS = [
     breed: "Domestic Shorthair",
     age: "1 year",
     size: "Small (10 lbs)",
-    description: "Luna is a curious, affectionate cat who enjoys sunny naps and gentle play.",
+    description:
+      "Luna is a curious, affectionate cat who enjoys sunny naps and gentle play.",
     photoUrl: null,
   },
   {
@@ -28,7 +28,8 @@ export const MOCK_PETS = [
     breed: "Labrador Mix",
     age: "9 years",
     size: "Large (65 lbs)",
-    description: "Max is an outgoing companion who loves walks, games, and learning new tricks.",
+    description:
+      "Max is an outgoing companion who loves walks, games, and learning new tricks.",
     photoUrl: null,
   },
   {
@@ -38,7 +39,8 @@ export const MOCK_PETS = [
     breed: "Domestic Longhair",
     age: "4 years",
     size: "Medium (12 lbs)",
-    description: "Milo is a calm, fluffy cat who likes quiet company and cozy places to relax.",
+    description:
+      "Milo is a calm, fluffy cat who likes quiet company and cozy places to relax.",
     photoUrl: null,
   },
   {
@@ -48,7 +50,8 @@ export const MOCK_PETS = [
     breed: "Beagle Mix",
     age: "2 years",
     size: "Medium (25 lbs)",
-    description: "Bella is a cheerful, scent-loving dog who is always ready to explore.",
+    description:
+      "Bella is a cheerful, scent-loving dog who is always ready to explore.",
     photoUrl: null,
   },
   {
@@ -58,7 +61,8 @@ export const MOCK_PETS = [
     breed: "Domestic Shorthair",
     age: "5 years",
     size: "Medium (11 lbs)",
-    description: "Charlie is a sweet, easygoing cat who enjoys a comfortable lap and a quiet home.",
+    description:
+      "Charlie is a sweet, easygoing cat who enjoys a comfortable lap and a quiet home.",
     photoUrl: null,
   },
 ];

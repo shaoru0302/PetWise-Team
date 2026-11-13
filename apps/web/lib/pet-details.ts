@@ -1,5 +1,6 @@
+import { decode } from "he";
 import { getPetByExternalId } from "@project/domain";
-import { MOCK_PETS } from "../app/sandbox/pets/mock-pets";
+import { MOCK_PETS } from "./mock-pets";
 
 export type MonthlyCostRange = {
   min: number;
@@ -11,6 +12,14 @@ export type PetMonthlyCosts = {
   basicCare?: MonthlyCostRange | null;
   routineVet?: MonthlyCostRange | null;
 };
+
+function decodeDescription(description: string | null): string | null {
+  if (description === null) {
+    return null;
+  }
+
+  return decode(description).replace(/\u00a0/g, " ");
+}
 
 function hasCostRange(
   range: MonthlyCostRange | null | undefined
@@ -89,7 +98,13 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
   const pet = await getPetByExternalId(externalPetId);
 
   if (pet) {
-    return { ...pet, age: null, size: null, monthlyCosts: null };
+    return {
+      ...pet,
+      description: decodeDescription(pet.description),
+      age: null,
+      size: null,
+      monthlyCosts: null,
+    };
   }
 
   const mockPet = MOCK_PETS.find(
@@ -105,7 +120,7 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     name: mockPet.petName,
     species: mockPet.species,
     breed: mockPet.breed,
-    description: mockPet.description,
+    description: decodeDescription(mockPet.description),
     sex: null,
     thumbnailUrl: mockPet.photoUrl,
     age: mockPet.age,

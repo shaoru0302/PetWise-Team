@@ -17,8 +17,7 @@ it later without searching again, and removing one keeps the list honest.
 - `apps/web/components/RemoveFavoriteButton.tsx` — client; the only write on
   this screen. `FavoriteHeart.tsx` is the save/unsave toggle for pet cards;
   both use `use-favorite-action.ts` and `apps/web/lib/fetch-with-timeout.ts`.
-- `apps/web/app/sandbox/pets/page.tsx` — sandbox stand-in for `/pets` with
-  mock pets, so the heart can be exercised until browse exists.
+- `apps/web/app/pets/page.tsx` — browse page with favorite controls.
 - `apps/web/app/api/favorites/route.ts` — `GET` (list), `POST` (add).
 - `apps/web/app/api/favorites/[id]/route.ts` — `DELETE` (remove).
 - `packages/domain/src/schemas/favorite.ts`, `queries/favorite.ts`
@@ -134,8 +133,7 @@ Then, on `/favorites` with at least one saved pet:
 
 ## Out of scope
 
-- The favorite heart on the real `/pets` and `/petdetails/[id]` — arrives with the
-  pet browse and detail features (no spec yet); until then the sandbox page
-  stands in.
-- Pet browse and the `Pet` table — no spec yet.
+- Pet browse behavior is covered by
+  [browse-pets.md](../pets/browse-pets.md); pet details are covered by
+  [pet-details-gallery.md](../pets/pet-details-gallery.md).
 - Optimistic updates, sorting, and filtering the favorites list.
