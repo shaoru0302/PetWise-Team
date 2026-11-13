@@ -48,7 +48,7 @@ it later without searching again, and removing one keeps the list honest.
   a Server Component and the data arrives with the HTML.
 - **Where the write happens: in the browser.** `RemoveFavoriteButton` calls
   `DELETE`, then `router.refresh()` re-runs the server read.
-- Each card links to `/pets/<externalPetId>`.
+- Each card links to `/petdetails/<externalPetId>`.
 - The save heart (`FavoriteHeart`) uses the same write path: `POST` when not
   saved, `DELETE` when saved. A `409` on save and a `404` on remove both count
   as done.
@@ -127,15 +127,14 @@ Then, on `/favorites` with at least one saved pet:
   or save (`409`) counts as done.
 - Removal is not optimistic: the card stays until the server confirms.
 - `PetFavorite` snapshots the pet and has no foreign key to `Pet`, so a
-  favorite survives the pet being re-imported or removed. The card links by
-  `externalPetId`; if `/pets/[id]` is keyed by `Pet.id`, the link target
-  changes in a spec update.
+  favorite survives the pet being re-imported or removed. The card links to
+  `/petdetails/[petId]` using the pet's `externalPetId`.
 - Identity is the dev stub ([ADR-0003](../../adr/0003-dev-identity-stub.md));
   real auth arrives later and does not change this contract.
 
 ## Out of scope
 
-- The favorite heart on the real `/pets` and `/pets/[id]` — arrives with the
+- The favorite heart on the real `/pets` and `/petdetails/[id]` — arrives with the
   pet browse and detail features (no spec yet); until then the sandbox page
   stands in.
 - Pet browse and the `Pet` table — no spec yet.
