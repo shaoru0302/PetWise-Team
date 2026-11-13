@@ -1,10 +1,15 @@
 // PetWise home page. Simple landing page for the app shell.
 import { currentUserId } from "@project/auth";
+import { getFeaturedPet } from "@project/domain";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const userId = await currentUserId();
+  const [userId, featuredPet] = await Promise.all([
+    currentUserId(),
+    getFeaturedPet(),
+  ]);
 
   return (
     <main className="space-y-8">
@@ -20,6 +25,8 @@ export default async function Home() {
         </p>
       </header>
 
+    
+
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
         <p className="mb-4 text-neutral-700">
           Start by completing your profile so PetWise can recommend the right care plan for your pets.
@@ -32,6 +39,19 @@ export default async function Home() {
         </a>
       </section>
 
+
+      <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
+        <p className="mb-4 text-neutral-700">
+          Check our current adoptable pets
+        </p>
+        <a
+          href="/pets"
+          className="inline-block rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        >
+          Go to pets
+        </a>
+      </section>
+      
       <section className="rounded-lg border border-neutral-200 bg-neutral-50 p-6">
         <a
           href="/api/health"
