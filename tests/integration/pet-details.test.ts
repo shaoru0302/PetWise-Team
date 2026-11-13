@@ -55,6 +55,23 @@ describe("pet detail queries", () => {
     ).resolves.toBeNull();
   });
 
+  it("decodes named and numeric HTML entities in descriptions", async () => {
+    const externalPetId = "pet-detail-encoded-description";
+    await prisma.pet.create({
+      data: {
+        externalPetId,
+        name: "Milo",
+        description: "Milo &amp; Luna&#39;s paws&nbsp;&#x1F43E;",
+      },
+    });
+
+    await expect(
+      getPetDetailsByExternalId(externalPetId)
+    ).resolves.toMatchObject({
+      description: "Milo & Luna's paws \u{1F43E}",
+    });
+  });
+
   it("loads a sandbox pet from the shared mock list", async () => {
     await expect(getPetDetailsByExternalId("sandbox-buddy")).resolves.toMatchObject({
       externalPetId: "sandbox-buddy",

@@ -24,6 +24,8 @@ before deciding whether to contact the shelter.
 - An unknown pet ID renders the not-found page.
 - The page displays the pet name, species, breed, sex, and description when
   those fields are available.
+- The page decodes HTML entities in descriptions and renders the result as
+  text, not markup.
 - The page displays age and size when available, or “Not Provided” otherwise.
 - The current user's favorite record is looked up by user ID and pet external
   ID; other users' favorites are not exposed.
