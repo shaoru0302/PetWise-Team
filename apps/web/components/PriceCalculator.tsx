@@ -76,7 +76,7 @@ export default function PriceCalculator({
           Contact Shelter
         </button>
         <Link
-          href="/sandbox/pets"
+          href="/pets"
           className="flex w-full items-center justify-center rounded-lg border border-[#8EB5F5] bg-white px-4 py-3 text-center text-sm font-semibold text-[#2459B8] transition hover:bg-[#F0F6FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3478E5]"
         >
           Back to Browse

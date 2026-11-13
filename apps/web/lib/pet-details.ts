@@ -1,5 +1,5 @@
 import { getPetByExternalId } from "@project/domain";
-import { MOCK_PETS } from "../app/sandbox/pets/mock-pets";
+import { MOCK_PETS } from "./mock-pets";
 
 export type MonthlyCostRange = {
   min: number;

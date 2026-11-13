@@ -1,33 +1,20 @@
 import { currentUserId } from "@project/auth";
-import { listFavorites, listPets } from "@project/domain";
+import { listFavorites } from "@project/domain";
 import Navbar from "../../components/common/Navbar";
 import PetCard from "../../components/PetCard";
-import { MOCK_PETS } from "../sandbox/pets/mock-pets";
+import { getBrowsePets } from "../../lib/browse-pets";
 
 export const dynamic = "force-dynamic";
 
 export default async function PetsPage() {
-  const [userId, databasePets] = await Promise.all([
+  const [userId, pets] = await Promise.all([
     currentUserId(),
-    listPets(),
+    getBrowsePets(),
   ]);
   const favorites = userId ? await listFavorites(userId) : [];
   const favoriteIdByPet = new Map(
     favorites.map((favorite) => [favorite.externalPetId, favorite.id])
   );
-  const pets =
-    databasePets.length > 0
-      ? databasePets
-      : MOCK_PETS.map((pet) => ({
-          externalPetId: pet.externalPetId,
-          name: pet.petName,
-          species: pet.species,
-          breed: pet.breed,
-          thumbnailUrl: pet.photoUrl,
-          age: pet.age,
-          size: pet.size,
-        }));
-
   return (
     <>
       <Navbar />

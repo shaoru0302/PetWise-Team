@@ -38,9 +38,9 @@ from the list.
 
 ## Verify
 
-Run `pnpm exec vitest run tests/integration/pet-browse.test.ts` and
-`pnpm --filter @project/web typecheck`. Open `/pets` with seeded records and
-with an empty pet table to verify both listing states and the detail links.
+Run `pnpm exec vitest run tests/integration/pet-browse.test.ts`,
+`pnpm --filter @project/web typecheck`, and `pnpm build`. The integration test
+covers both the database listing and empty-database sample fallback.
 
 ## Constraints & decisions
 
