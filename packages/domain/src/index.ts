@@ -3,4 +3,4 @@ export { CreateUserProfile, UpdateUserProfile, type CreateUserInput, type Update
 export { createUserProfile, getUserProfile, updateUserProfile } from "./queries/profile";
 export { CreateFavorite, type CreateFavoriteInput } from "./schemas/favorite";
 export { listFavorites, addFavorite, removeFavorite } from "./queries/favorite";
-export { getPetByExternalId, getFavoriteIdForPet } from "./queries/pet";
+export { listPets, getPetByExternalId, getFavoriteIdForPet } from "./queries/pet";

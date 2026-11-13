@@ -1,5 +1,18 @@
 import { prisma } from "@project/db";
 
+export function listPets() {
+  return prisma.pet.findMany({
+    orderBy: [{ name: "asc" }, { externalPetId: "asc" }],
+    select: {
+      externalPetId: true,
+      name: true,
+      species: true,
+      breed: true,
+      thumbnailUrl: true,
+    },
+  });
+}
+
 export function getPetByExternalId(externalPetId: string) {
   return prisma.pet.findUnique({
     where: { externalPetId },
