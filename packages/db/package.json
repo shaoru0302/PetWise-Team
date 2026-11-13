@@ -12,7 +12,8 @@
   "scripts": {
     "generate": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf src/generated"
+    "clean": "rm -rf src/generated",
+    "seed:pets": "tsx prisma/seed-pets.ts"
   },
   "dependencies": {
     "@prisma/client": "6.19.3",
