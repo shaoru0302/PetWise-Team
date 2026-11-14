@@ -25,6 +25,8 @@ from the list.
 - Each card links to `/petdetails/[petId]`.
 - Signed-out visitors can browse pets; their cards show unsaved favorite
   controls.
+- Navigating to `/pets` displays a loading screen with pet-card placeholders
+  while the pet list loads.
 
 ## Examples
 
@@ -33,6 +35,7 @@ from the list.
 | Database contains pet records | `/pets` displays all records in name order. |
 | Database is empty | `/pets` displays the shared sample pets. |
 | Visitor selects “View Pets” on the home page | The browser navigates to `/pets`. |
+| `/pets` is loading | A labeled loading state displays placeholders for pet cards. |
 | Visitor selects “View Details” on a card | The browser navigates to that pet's detail page. |
 | Visitor is signed out | Pets remain browsable and favorite controls are initially unsaved. |
 

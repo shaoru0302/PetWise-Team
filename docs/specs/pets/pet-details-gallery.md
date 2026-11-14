@@ -20,6 +20,8 @@ before deciding whether to contact the shelter.
 
 - `/petdetails/[petId]` loads a pet by its external ID from the database or
   the shared sample pet list.
+- Navigating to `/petdetails/[petId]` displays a loading screen shaped like the
+  pet details layout while the pet loads.
 - `GET /api/petdetails/[petId]` returns the pet or a `404 NOT_FOUND` error.
 - An unknown pet ID renders the not-found page.
 - The page displays the pet name, species, breed, sex, and description when
@@ -62,6 +64,7 @@ before deciding whether to contact the shelter.
 | Gallery has no photos | A labeled pet placeholder is shown. |
 | Page is viewed on a narrow screen | Gallery, overview, and cost estimate stack vertically. |
 | `/petdetails/{unknownId}` is requested | The not-found page is rendered. |
+| Pet details are loading | A labeled loading state displays placeholders for the gallery, overview, and cost estimate. |
 | `GET /api/petdetails/{unknownId}` | Returns `404 NOT_FOUND`. |
 | Pet is saved by the current user | The favorite button receives that user's favorite record ID. |
 | A monthly cost range is missing | Its row and both totals display “Not Provided”. |
