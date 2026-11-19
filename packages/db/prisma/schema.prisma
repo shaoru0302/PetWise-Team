@@ -35,6 +35,24 @@ enum Sex {
   Female
 }
 
+enum AgeGroup {
+  Young
+  Adult
+  Senior
+}
+
+enum Size {
+  Small
+  Medium
+  Large
+}
+
+enum ActivityLevel {
+  SlightlyActive
+  ModeratelyActive
+  HighlyActive
+}
+
 model Pet {
   id            String   @id @default(uuid())
   externalPetId String   @unique
@@ -42,6 +60,10 @@ model Pet {
   breed         String?
   species       String?
   sex           Sex?
+  age           String?
+  ageGroup      AgeGroup?
+  size          Size?
+  activityLevel ActivityLevel?
   description   String?
   thumbnailUrl  String?
   createdAt     DateTime @default(now())
