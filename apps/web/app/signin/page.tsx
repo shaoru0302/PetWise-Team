@@ -8,13 +8,6 @@ export default async function Signin(){
         "use server";
         await signIn("google", {redirectTo: "/"}); 
     };
-   
-    // Unused email sign in function
-    // const signInWithEmail = async (formData: FormData) => {
-    //     "use server";
-    //     const email = formData.get("email");
-    //     if (typeof email === "string" && email) await signIn("resend", {email, redirectTo: "/" });
-    // };
 
     return (
         <main className="">
@@ -35,19 +28,12 @@ export default async function Signin(){
                         </button>
                     </form>
 
-                    {/* unused email login ui */}
-                {/* <span className="flex w-full items-center">
+                    {/* UI divider */}
+                    {/* <span className="flex w-full items-center">
                         <span className="h-px flex-1 bg-gray-300"></span>
                         <span className="shrink-0 px-2 font-medium text-xs px-4 text-gray-500">OR</span>
                         <span className="h-px flex-1 bg-gray-300"></span>
-                    </span>
-                    <form action={signInWithEmail} className="w-full flex flex-col gap-3">
-                        <label htmlFor="email" className="relative w-full">
-                            <input type="email" name="email" placeholder=" " required className="peer rounded-md w-full border border-gray-300 px-3 py-2"/>
-                            <span className="pointer-events-none absolute left-3 top-0 -translate-y-1/2 bg-white px-1 text-sm font-normal text-gray-600 transition-all peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2  peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-xs">Email</span>
-                        </label>
-                        <button type="submit" name="provider" value="resend" className="rounded-md w-full font-medium bg-blue-500 px-4 py-2 text-white cursor-pointer hover:bg-blue-600">Sign in with email</button>
-                    </form> */}
+                    </span> */}
                 </div>
             </section>
         </main>
