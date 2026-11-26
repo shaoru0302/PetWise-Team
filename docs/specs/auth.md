@@ -8,7 +8,7 @@ How the web app establishes the current user and exposes authentication.
 ## Identity
 
 - `packages/auth/` configures Auth.js with the Prisma adapter and database sessions.
-- Google and Resend are the configured sign-in providers.
+- Google is the configured sign-in provider.
 - `currentUserId()` returns the ID from the current Auth.js session, or `null` when no user is signed in.
 - User identity comes from the session, not a client-supplied user ID.
 

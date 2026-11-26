@@ -154,7 +154,7 @@ Verify:
 
 - Stop if `/api/health` reports a database error.
 - Check Azure Container Apps console logs before changing production configuration.
-- Do not expose `AUTH_SECRET`, database credentials, Google OAuth secrets, or Resend API keys in logs, issues, screenshots, or PR comments.
+- Do not expose `AUTH_SECRET`, database credentials, Google OAuth secrets in logs, issues, screenshots, or PR comments.
 - If authentication fails, identify the first `[auth][error]` entry in the production logs before changing configuration.
 - If rollback cannot be performed because no previous revision exists, record the drill as blocked and repeat it after a second production revision is available.
 - Stop and get help from the team or instructor if the known-good revision cannot be identified. Do not improvise a destructive database or infrastructure change.

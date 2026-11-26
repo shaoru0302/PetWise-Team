@@ -19,7 +19,7 @@ All exports come from `src/index.ts`:
 
 `src/auth.ts` configures Auth.js with:
 
-- Google and Resend sign-in providers
+- Google sign-in provider
 - The Prisma adapter for user and session persistence
 - Database-backed sessions
 - A session callback that exposes the user ID as `session.user.id`
