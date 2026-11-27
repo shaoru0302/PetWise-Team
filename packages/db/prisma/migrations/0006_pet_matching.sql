@@ -11,5 +11,6 @@ CREATE TYPE "ActivityLevel" AS ENUM ('SlightlyActive', 'ModeratelyActive', 'High
 ALTER TABLE "Pet" ADD COLUMN     "activityLevel" "ActivityLevel",
 ADD COLUMN     "age" TEXT,
 ADD COLUMN     "ageGroup" "AgeGroup",
+ADD COLUMN     "photos" TEXT[],
 ADD COLUMN     "size" "Size";
 

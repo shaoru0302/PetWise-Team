@@ -14,6 +14,7 @@ type PetSeed = {
   activityLevel: "SlightlyActive" | "ModeratelyActive" | "HighlyActive" | null;
   description: string | null;
   thumbnailUrl: string | null;
+  photos: string[];
 };
 
 const filePath = path.resolve(
@@ -41,6 +42,7 @@ async function main() {
         activityLevel: pet.activityLevel,
         description: pet.description,
         thumbnailUrl: pet.thumbnailUrl,
+        photos: pet.photos,
       },
       create: {
         externalPetId: pet.externalPetId,
@@ -54,6 +56,7 @@ async function main() {
         activityLevel: pet.activityLevel,
         description: pet.description,
         thumbnailUrl: pet.thumbnailUrl,
+        photos: pet.photos,
       },
     });
   }
