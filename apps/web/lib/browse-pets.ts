@@ -7,12 +7,13 @@ type BrowsePet = {
   species: string | null;
   breed: string | null;
   thumbnailUrl: string | null;
-  age?: string | null;
-  size?: string | null;
+  age: string | null;
+  size: string | null;
+  score?: number | null;
 };
 
-export async function getBrowsePets(): Promise<BrowsePet[]> {
-  const databasePets = await listPets();
+export async function getBrowsePets(userId: string | null): Promise<BrowsePet[]> {
+  const databasePets = await listPets(userId);
 
   if (databasePets.length > 0) {
     return databasePets;

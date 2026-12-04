@@ -8,8 +8,9 @@ type PetCardData = {
   species: string | null;
   breed: string | null;
   thumbnailUrl: string | null;
-  age?: string | null;
-  size?: string | null;
+  age: string | null;
+  size: string | null;
+  score?: number | null;
 };
 
 export default function PetCard({
@@ -49,7 +50,17 @@ export default function PetCard({
 
       <div className="space-y-3 p-4">
         <div>
-          <h2 className="text-lg font-semibold text-neutral-900">{name}</h2>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-lg font-semibold text-neutral-900">{name}</h2>
+            {pet.score != null && (
+              <span
+                className="shrink-0 text-sm font-semibold text-[#3F6F91]"
+                aria-label={`Compatibility score: ${Math.round(pet.score * 100)}%`}
+              >
+                {Math.round(pet.score * 100)}% Match
+              </span>
+            )}
+          </div>
           <p className="text-sm text-neutral-600">
             {species} · {breed}
           </p>
