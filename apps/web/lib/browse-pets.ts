@@ -27,5 +27,11 @@ export async function getBrowsePets(userId: string | null): Promise<BrowsePet[]>
     thumbnailUrl: pet.photoUrl,
     age: pet.age,
     size: pet.size,
-  }));
+    score: pet.score,
+  })).sort(
+    (a, b) =>
+      b.score - a.score ||
+      (a.name ?? "").localeCompare(b.name ?? "") ||
+      a.externalPetId.localeCompare(b.externalPetId)
+  );
 }

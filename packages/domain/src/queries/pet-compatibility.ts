@@ -1,6 +1,9 @@
-import { Pet, User } from "../../../db/src/generated/prisma";
+import type { Pet, User } from "../../../db/src/generated/prisma";
 
-function calculateScheduleScore(userSchedule: string, petDailyHours: number) {
+type FilteredUser = Pick<User,"schedule" | "budget" | "livingSpace" | "activityLevel">;
+type FilteredPet = Pick<Pet, "size" | "activityLevel">;
+
+function computeScheduleScore(userSchedule: string, petDailyHours: number) {
     const scheduleConvert: Record<string, number> = {
         "Flexible": 4,
         "Mostly Home": 3,
@@ -35,7 +38,7 @@ function calculateScheduleScore(userSchedule: string, petDailyHours: number) {
     return 0;
 }
 
-function calculateBudgetScore(userBudget: number, petMonthlyCost: number) {
+function computeBudgetScore(userBudget: number, petMonthlyCost: number) {
     if (petMonthlyCost <= userBudget) {
         return 1;
     }
@@ -61,7 +64,7 @@ function calculateBudgetScore(userBudget: number, petMonthlyCost: number) {
     return 0;
 }
 
-function calculateSizeScore(userLivingSpace: string, petSize: string) {
+function computeSizeScore(userLivingSpace: string, petSize: string) {
     const livingSpaceConvert: Record<string, number> = {
         "Apartment": 1,
         "Condo": 2,
@@ -89,7 +92,7 @@ function calculateSizeScore(userLivingSpace: string, petSize: string) {
     return 0.1;
 }
 
-function calculateActivityScore(userActivity: string, petActivity: string) {
+function computeActivityScore(userActivity: string, petActivity: string) {
     const userActivityConvert: Record<string, number> = {
         "Low": 1,
         "Moderate": 2,
@@ -117,20 +120,20 @@ function calculateActivityScore(userActivity: string, petActivity: string) {
 }
 
 // calculates user compatibility with pet (0.0-1.0)
-export function calculateCompatibilityScore(user: User, pet: Pet) {
+export function computeCompatibility(user: FilteredUser, pet: FilteredPet) {
   if (user.schedule == null || user.budget == null || user.livingSpace == null || user.activityLevel == null || pet.size == null) {
     throw new Error("Cannot calculate compatibility: required data is missing");
   }
 
-  const petMonthlyCost = 300; // temporary until costEstimate can be imported
+  const petMonthlyCost = 200; // temporary until costEstimate can be imported
   const petDailyHours = 3; // temporary until costEstimate can be imported
 
-  const scheduleScore = calculateScheduleScore(user.schedule, petDailyHours);
-  const budgetScore = calculateBudgetScore(user.budget, petMonthlyCost);
-  const sizeScore = calculateSizeScore(user.livingSpace, pet.size);
+  const scheduleScore = computeScheduleScore(user.schedule, petDailyHours);
+  const budgetScore = computeBudgetScore(user.budget, petMonthlyCost);
+  const sizeScore = computeSizeScore(user.livingSpace, pet.size);
 
   if (pet.activityLevel) {
-    const activityScore = calculateActivityScore(user.activityLevel, pet.activityLevel);
+    const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
     return 0.25 * scheduleScore + 0.25 * budgetScore + 0.25 * sizeScore + 0.25 * activityScore;
   } else {
     return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * sizeScore;

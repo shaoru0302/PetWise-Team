@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PetWise",
+  title: "🐾 PetWise",
   description: "A pet adoption readiness platform",
 };
 

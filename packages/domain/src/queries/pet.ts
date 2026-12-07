@@ -1,24 +1,30 @@
 import { prisma } from "@project/db";
 import { getUserProfile } from "./profile";
-import { calculateCompatibilityScore } from "./petUserCompatibility";
+import { computeCompatibility } from "./pet-compatibility";
 
 export async function listPets(userId: string | null) {
   const user = userId ? await getUserProfile(userId) : null;
 
-  // if user is not logged in, omit compatibility score
-  if (!user) {
+  // if user is logged out or has incomplete profile, omit compatibility scores
+  if (
+    !user ||
+    user.schedule == null ||
+    user.budget == null ||
+    user.livingSpace == null ||
+    user.activityLevel == null
+  ) {
     return prisma.pet.findMany({
-    orderBy: [{ name: "asc" }, { externalPetId: "asc" }],
-    select: {
-      externalPetId: true,
-      name: true,
-      species: true,
-      breed: true,
-      thumbnailUrl: true,
-      age: true,
-      size: true,
-    },
-  });
+      orderBy: [{ name: "asc" }, { externalPetId: "asc" }],
+      select: {
+        externalPetId: true,
+        name: true,
+        species: true,
+        breed: true,
+        thumbnailUrl: true,
+        age: true,
+        size: true,
+      },
+    });
   }
 
   const pets = await prisma.pet.findMany()
@@ -33,13 +39,13 @@ export async function listPets(userId: string | null) {
       age: pet.age,
       size: pet.size,
     },
-    score: calculateCompatibilityScore(user, pet),
+    score: computeCompatibility(user, pet),
   }));
 
   return scoredPets
     .sort(
       (a, b) =>
-        // sort by compatibility first, then name, then 
+        // sort by compatibility first, then name, then pet id
         b.score - a.score ||
         (a.pet.name ?? "").localeCompare(b.pet.name ?? "") ||
         a.pet.externalPetId.localeCompare(b.pet.externalPetId)

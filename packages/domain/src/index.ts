@@ -4,4 +4,3 @@ export { createUserProfile, getUserProfile, updateUserProfile } from "./queries/
 export { CreateFavorite, type CreateFavoriteInput } from "./schemas/favorite";
 export { listFavorites, addFavorite, removeFavorite } from "./queries/favorite";
 export { listPets, getPetByExternalId, getFavoriteIdForPet } from "./queries/pet";
-export { calculateCompatibilityScore } from "./queries/petUserCompatibility";
