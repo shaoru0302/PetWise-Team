@@ -1,11 +1,11 @@
 ---
 type: feature
 ---
-# People can browse all available pets
+# Users can browse all available pets
 
 ## Why
 
-People can explore pets before creating an account and open a pet's details
+Users can explore pets before creating an account and open a pet's details
 from the list.
 
 ## Where it lives

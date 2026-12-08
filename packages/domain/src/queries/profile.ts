@@ -10,7 +10,7 @@ export function createUserProfile(userId: string, input: CreateUserInput) {
 }
 
 export function getUserProfile(userId: string) {
-  return prisma.user.findFirst({
+  return prisma.user.findUnique({
     where: { id: userId },
   });
 }

@@ -7,10 +7,9 @@ import { getBrowsePets } from "../../lib/browse-pets";
 export const dynamic = "force-dynamic";
 
 export default async function PetsPage() {
-  const [userId, pets] = await Promise.all([
-    currentUserId(),
-    getBrowsePets(),
-  ]);
+  const userId = await currentUserId();
+  const pets = await getBrowsePets(userId);
+
   const favorites = userId ? await listFavorites(userId) : [];
   const favoriteIdByPet = new Map(
     favorites.map((favorite) => [favorite.externalPetId, favorite.id])

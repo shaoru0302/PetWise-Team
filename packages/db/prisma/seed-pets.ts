@@ -8,8 +8,13 @@ type PetSeed = {
   breed: string | null;
   species: string | null;
   sex: "Male" | "Female" | null;
+  age: string | null;
+  ageGroup: "Young" | "Adult" | "Senior" | null;
+  size: "Small" | "Medium" | "Large" | null;
+  activityLevel: "SlightlyActive" | "ModeratelyActive" | "HighlyActive" | null;
   description: string | null;
   thumbnailUrl: string | null;
+  photos: string[];
 };
 
 const filePath = path.resolve(
@@ -31,8 +36,13 @@ async function main() {
         breed: pet.breed,
         species: pet.species,
         sex: pet.sex,
+        age: pet.age,
+        ageGroup: pet.ageGroup,
+        size: pet.size,
+        activityLevel: pet.activityLevel,
         description: pet.description,
         thumbnailUrl: pet.thumbnailUrl,
+        photos: pet.photos,
       },
       create: {
         externalPetId: pet.externalPetId,
@@ -40,8 +50,13 @@ async function main() {
         breed: pet.breed,
         species: pet.species,
         sex: pet.sex,
+        age: pet.age,
+        ageGroup: pet.ageGroup,
+        size: pet.size,
+        activityLevel: pet.activityLevel,
         description: pet.description,
         thumbnailUrl: pet.thumbnailUrl,
+        photos: pet.photos,
       },
     });
   }

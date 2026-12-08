@@ -12,54 +12,125 @@ beforeAll(async () => {
   prisma = (await import("@project/db")).prisma;
   ({ listPets } = await import("@project/domain"));
   ({ getBrowsePets } = await import("../../apps/web/lib/browse-pets"));
+
+  await prisma.pet.deleteMany();
+  await prisma.pet.createMany({
+    data: [
+      {
+        externalPetId: "browse-z",
+        name: "Zoe",
+        species: "Cat",
+        breed: "Tabby",
+        thumbnailUrl: "https://example.com/zoe.jpg",
+        age: "2 years",
+        size: "Medium",
+      },
+      {
+        externalPetId: "browse-a",
+        name: "Alfie",
+        species: "Dog",
+        breed: "Terrier",
+        thumbnailUrl: null,
+        age: "6 years",
+        size: "Small",
+      },
+      {
+        externalPetId: "second-browse-z",
+        name: "Zoe",
+        species: "Cat",
+        breed: "Tabby",
+        thumbnailUrl: "https://example.com/zoe.jpg",
+        age: "2 years",
+        size: "Medium",
+      },
+    ],
+  });
 }, 30000);
 
 describe("listPets", () => {
-  it("returns every pet with the fields needed by browse cards", async () => {
-    await prisma.pet.deleteMany();
-    await prisma.pet.createMany({
-      data: [
-        {
-          externalPetId: "browse-z",
-          name: "Zoe",
-          species: "Cat",
-          breed: "Tabby",
-          thumbnailUrl: "https://example.com/zoe.jpg",
-        },
-        {
-          externalPetId: "browse-a",
-          name: "Alfie",
-          species: "Dog",
-          breed: "Terrier",
-          thumbnailUrl: null,
-        },
-      ],
-    });
-
-    const pets = await listPets();
+  it("returns pets sorted by name and id with the fields needed by pet cards", async () => {
+    const pets = await listPets(null);
 
     expect(pets.map((pet) => pet.externalPetId)).toEqual([
       "browse-a",
       "browse-z",
+      "second-browse-z",
     ]);
-    expect(pets[1]).toMatchObject({
+
+    expect(pets[1]).toEqual({
+      externalPetId: "browse-z",
       name: "Zoe",
       species: "Cat",
       breed: "Tabby",
       thumbnailUrl: "https://example.com/zoe.jpg",
+      age: "2 years",
+      size: "Medium",
     });
   });
 
-  it("uses the shared sample pets when the database has no pets", async () => {
+  it("returns unscored pets for users with incomplete profiles", async () => {
+    const userId = "browse-incomplete-user";
+
+    await prisma.user.create({
+      data: {
+        id: userId,
+        schedule: "Away 8+ Hours",
+      },
+    });
+
+    const pets = await listPets(userId);
+
+    expect(pets.map((pet) => pet.externalPetId)).toEqual([
+      "browse-a",
+      "browse-z",
+      "second-browse-z",
+    ]);
+    expect(pets.every((pet) => !("score" in pet))).toBe(true);
+  });
+
+  it("returns pets sorted by compatibility for signed in users", async () => {
+    const userId = "browse-user";
+
+    await prisma.user.create({
+      data: {
+        id: userId,
+        schedule: "Away 8+ Hours",
+        budget: 300,
+        livingSpace: "Apartment",
+        activityLevel: "Moderate",
+      },
+    });
+
+    const pets = await listPets(userId);
+
+    const getScore = (pet: (typeof pets)[number]) => {
+      if (!("score" in pet) || typeof pet.score !== "number" || pet.score < 0 || pet.score > 1) {
+        throw new Error("Invalid compatibility score");
+      }
+      return pet.score;
+    };
+
+    expect(getScore(pets[0])).toBeGreaterThanOrEqual(getScore(pets[1]));
+    expect(getScore(pets[1])).toBeGreaterThanOrEqual(getScore(pets[2]));
+  });
+});
+
+describe("getBrowsePets", () => {
+  it("uses the mock pet data when listPets() database has no pets", async () => {
     await prisma.pet.deleteMany();
 
-    const pets = await getBrowsePets();
+    const pets = await getBrowsePets("");
 
     expect(pets).toHaveLength(6);
-    expect(pets[0]).toMatchObject({
-      externalPetId: "sandbox-buddy",
-      name: "Buddy",
+    expect(pets[0]).toEqual({
+      externalPetId: "sandbox-bella",
+      name: "Bella",
       species: "Dog",
+      breed: "Beagle Mix",
+      thumbnailUrl: null,
+      age: "2 years",
+      size: "Medium (25 lbs)",
+      score: 0.94,
     });
   });
 });
