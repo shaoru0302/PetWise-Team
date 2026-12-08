@@ -8,6 +8,9 @@ CREATE TYPE "Size" AS ENUM ('Small', 'Medium', 'Large');
 CREATE TYPE "ActivityLevel" AS ENUM ('SlightlyActive', 'ModeratelyActive', 'HighlyActive');
 
 -- AlterTable
+ALTER TABLE "User" DROP COLUMN "readinessScore";
+
+-- AlterTable
 ALTER TABLE "Pet" ADD COLUMN     "activityLevel" "ActivityLevel",
 ADD COLUMN     "age" TEXT,
 ADD COLUMN     "ageGroup" "AgeGroup",
