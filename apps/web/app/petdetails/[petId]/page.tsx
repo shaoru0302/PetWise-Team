@@ -1,9 +1,12 @@
 import { currentUserId } from "@project/auth";
-import { getFavoriteIdForPet } from "@project/domain";
+import { getLatestWeeklyCareEstimate, listFavorites } from "@project/domain";
 import FavoriteHeart from "@/components/FavoriteHeart";
 import Navbar from "@/components/common/Navbar";
+import PetCard from "@/components/PetCard";
+import PetDescription from "@/components/PetDescription";
 import PetPhotoCarousel from "@/components/PetPhotoCarousel";
 import PriceCalculator from "@/components/PriceCalculator";
+import { getSimilarPets } from "@/lib/browse-pets";
 import { getPetDetailsByExternalId } from "@/lib/pet-details";
 import { notFound } from "next/navigation";
 
@@ -24,9 +27,16 @@ export default async function PetDetailsPage({
   const petName = pet.name?.trim() || "Unnamed pet";
   const species = pet.species?.trim() || "Pet";
   const userId = await currentUserId();
-  const favorite = userId
-    ? await getFavoriteIdForPet(userId, pet.externalPetId)
-    : null;
+  const [similarPets, favorites, careEstimate] = await Promise.all([
+    getSimilarPets(userId, pet),
+    userId ? listFavorites(userId) : Promise.resolve([]),
+    userId && pet.species
+      ? getLatestWeeklyCareEstimate(userId, pet.species, pet.breed)
+      : Promise.resolve(null),
+  ]);
+  const favoriteIdByPet = new Map(
+    favorites.map((favorite) => [favorite.externalPetId, favorite.id])
+  );
   const photos = pet.thumbnailUrl
     ? [{ src: pet.thumbnailUrl, alt: `${petName}, ${species}` }]
     : [];
@@ -42,7 +52,7 @@ export default async function PetDetailsPage({
 
           <section
             aria-labelledby="pet-name"
-            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7 xl:col-span-5"
+            className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7 xl:col-span-4"
           >
             <div className="flex items-center gap-3">
               <h1
@@ -59,7 +69,7 @@ export default async function PetDetailsPage({
                   breed: pet.breed,
                   photoUrl: pet.thumbnailUrl,
                 }}
-                favoriteId={favorite?.id ?? null}
+                favoriteId={favoriteIdByPet.get(pet.externalPetId) ?? null}
               />
             </div>
             <p className="mt-1 text-sm text-slate-600">
@@ -93,15 +103,45 @@ export default async function PetDetailsPage({
             <h2 className="text-base font-semibold text-slate-900">
               About {petName}
             </h2>
-            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-600">
-              {pet.description || "More information about this pet is not available yet."}
-            </p>
+            <PetDescription description={pet.description} />
           </section>
 
-          <aside className="min-w-0 lg:col-span-12 xl:col-span-3">
-            <PriceCalculator costs={pet.monthlyCosts} />
+          <aside className="min-w-0 lg:col-span-12 xl:col-span-4">
+            <PriceCalculator
+              costs={pet.monthlyCosts}
+              estimatedWeeklyHours={careEstimate?.estimatedWeeklyHours ?? null}
+            />
           </aside>
         </div>
+
+        {similarPets.length > 0 && (
+          <section aria-labelledby="similar-pets-heading" className="mt-12">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2
+                  id="similar-pets-heading"
+                  className="text-2xl font-bold tracking-tight text-slate-900"
+                >
+                  Similar pets
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  More {species.toLowerCase()}s you might like.
+                </p>
+              </div>
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {similarPets.map((similarPet) => (
+                <PetCard
+                  key={similarPet.externalPetId}
+                  pet={similarPet}
+                  favoriteId={
+                    favoriteIdByPet.get(similarPet.externalPetId) ?? null
+                  }
+                />
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
     </>
   );
