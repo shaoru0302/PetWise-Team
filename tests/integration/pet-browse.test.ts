@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 type PrismaClient = import("@project/db").PrismaClient;
 let prisma: PrismaClient;
@@ -68,7 +68,7 @@ describe("listPets", () => {
     });
   });
 
-  it("returns unscored pets for users with incomplete profiles", async () => {
+  it("returns unscored pets and warns for users with incomplete profiles", async () => {
     const userId = "browse-incomplete-user";
 
     await prisma.user.create({
@@ -78,17 +78,26 @@ describe("listPets", () => {
       },
     });
 
-    const pets = await listPets(userId);
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const pets = await listPets(userId);
 
-    expect(pets.map((pet) => pet.externalPetId)).toEqual([
-      "browse-a",
-      "browse-z",
-      "second-browse-z",
-    ]);
-    expect(pets.every((pet) => !("score" in pet))).toBe(true);
+      expect(pets.map((pet) => pet.externalPetId)).toEqual([
+        "browse-a",
+        "browse-z",
+        "second-browse-z",
+      ]);
+      
+      expect(pets.every((pet) => !("score" in pet))).toBe(true);
+      expect(warning).toHaveBeenCalledWith(
+        "Cannot calculate compatibility: required user data is missing"
+      );
+    } finally {
+      warning.mockRestore();
+    }
   });
 
-  it("returns pets sorted by compatibility for signed in users", async () => {
+  it("returns pets sorted by valid compatibility scores for signed in users", async () => {
     const userId = "browse-user";
 
     await prisma.user.create({
