@@ -10,6 +10,9 @@ const currency = new Intl.NumberFormat("en-US", {
   currency: "USD",
   maximumFractionDigits: 0,
 });
+const hours = new Intl.NumberFormat("en-US", {
+  maximumFractionDigits: 1,
+});
 
 function formatRange(range: MonthlyCostRange | null | undefined) {
   if (typeof range?.min !== "number" || typeof range.max !== "number") {
@@ -19,10 +22,20 @@ function formatRange(range: MonthlyCostRange | null | undefined) {
   return `${currency.format(range.min)} – ${currency.format(range.max)}`;
 }
 
+function formatWeeklyHours(value: number | null | undefined) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+    return "Not Provided";
+  }
+
+  return `${hours.format(value)} ${value === 1 ? "hour" : "hours"}/week`;
+}
+
 export default function PriceCalculator({
   costs,
+  estimatedWeeklyHours,
 }: {
   costs: PetMonthlyCosts | null | undefined;
+  estimatedWeeklyHours: number | null;
 }) {
   const categories = [
     { label: "Food", range: costs?.food },
@@ -34,7 +47,7 @@ export default function PriceCalculator({
   return (
     <section
       aria-labelledby="monthly-cost-heading"
-      className="w-full max-w-sm rounded-xl border border-[#E6EDF5] bg-[#F4F8FC] p-5 shadow-sm sm:p-6"
+      className="w-full max-w-md rounded-xl border border-[#E6EDF5] bg-[#F4F8FC] p-5 shadow-sm sm:p-6"
     >
       <h2
         id="monthly-cost-heading"
@@ -63,6 +76,18 @@ export default function PriceCalculator({
         <span>Estimated Yearly Total</span>
         <span className="tabular-nums">{formatRange(yearly)}</span>
       </div>
+
+      <div className="my-4 border-t border-[#DCE6F0]" />
+
+      <div className="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
+        <span>Estimated Care Time / Week</span>
+        <span className="tabular-nums">
+          {formatWeeklyHours(estimatedWeeklyHours)}
+        </span>
+      </div>
+      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+        Based on your latest saved estimate for this species and breed.
+      </p>
 
       <p className="mt-2 text-xs leading-relaxed text-slate-500">
         This is an estimate; actual costs may vary depending on your location.

@@ -4,6 +4,7 @@ type PrismaClient = import("@project/db").PrismaClient;
 let prisma: PrismaClient;
 let listPets: typeof import("@project/domain").listPets;
 let getBrowsePets: typeof import("../../apps/web/lib/browse-pets").getBrowsePets;
+let getSimilarPets: typeof import("../../apps/web/lib/browse-pets").getSimilarPets;
 
 beforeAll(async () => {
   process.env.PGLITE_DATA_DIR = "memory://";
@@ -11,7 +12,9 @@ beforeAll(async () => {
 
   prisma = (await import("@project/db")).prisma;
   ({ listPets } = await import("@project/domain"));
-  ({ getBrowsePets } = await import("../../apps/web/lib/browse-pets"));
+  ({ getBrowsePets, getSimilarPets } = await import(
+    "../../apps/web/lib/browse-pets"
+  ));
 
   await prisma.pet.deleteMany();
   await prisma.pet.createMany({
@@ -140,6 +143,71 @@ describe("getBrowsePets", () => {
       age: "2 years",
       size: "Medium (25 lbs)",
       score: 0.94,
+    });
+  });
+
+  describe("getSimilarPets", () => {
+    it("excludes the current pet and ranks same-species pets by size and age", async () => {
+      await prisma.pet.deleteMany();
+      await prisma.pet.createMany({
+        data: [
+          {
+            externalPetId: "similar-current",
+            name: "Current",
+            species: "Cat",
+            age: "2 years",
+            size: "Medium",
+          },
+          {
+            externalPetId: "similar-both",
+            name: "Both",
+            species: "Cat",
+            age: "3 years",
+            size: "Medium",
+          },
+          {
+            externalPetId: "similar-size",
+            name: "Size",
+            species: "Cat",
+            age: "10 years",
+            size: "Medium",
+          },
+          {
+            externalPetId: "similar-age",
+            name: "Age",
+            species: "Cat",
+            age: "3 years",
+            size: "Large",
+          },
+          {
+            externalPetId: "similar-neither",
+            name: "Neither",
+            species: "Cat",
+            age: "10 years",
+            size: "Small",
+          },
+          {
+            externalPetId: "similar-dog",
+            name: "Dog",
+            species: "Dog",
+            age: "2 years",
+            size: "Medium",
+          },
+        ],
+      });
+
+      await expect(
+        getSimilarPets(null, {
+          externalPetId: "similar-current",
+          species: "Cat",
+          age: "2 years",
+          size: "Medium",
+        })
+      ).resolves.toMatchObject([
+        { externalPetId: "similar-both" },
+        { externalPetId: "similar-age" },
+        { externalPetId: "similar-size" },
+      ]);
     });
   });
 });
