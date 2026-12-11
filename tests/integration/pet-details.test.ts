@@ -1,9 +1,11 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { getDescriptionPreview } from "../../apps/web/lib/pet-description";
 
 type PrismaClient = import("@project/db").PrismaClient;
 let prisma: PrismaClient;
 let getPetByExternalId: typeof import("@project/domain").getPetByExternalId;
 let getFavoriteIdForPet: typeof import("@project/domain").getFavoriteIdForPet;
+let getLatestWeeklyCareEstimate: typeof import("@project/domain").getLatestWeeklyCareEstimate;
 let getPetDetailsByExternalId: typeof import("../../apps/web/lib/pet-details").getPetDetailsByExternalId;
 let getPetCostTotals: typeof import("../../apps/web/lib/pet-details").getPetCostTotals;
 let getPetDetails: typeof import("../../apps/web/app/api/petdetails/[petId]/route").GET;
@@ -16,6 +18,7 @@ beforeAll(async () => {
   const domain = await import("@project/domain");
   getPetByExternalId = domain.getPetByExternalId;
   getFavoriteIdForPet = domain.getFavoriteIdForPet;
+  getLatestWeeklyCareEstimate = domain.getLatestWeeklyCareEstimate;
   getPetDetailsByExternalId = (
     await import("../../apps/web/lib/pet-details")
   ).getPetDetailsByExternalId;
@@ -46,6 +49,19 @@ describe("pet detail queries", () => {
       name: "Buddy",
       species: "Dog",
       description: "Friendly and energetic.",
+    });
+  });
+
+  describe("PetDescription", () => {
+    it("uses a disclosure for long descriptions and plain text for short ones", () => {
+      const longDescription = `${"A detailed sentence about this pet. ".repeat(15)}Tail marker.`;
+      const preview = getDescriptionPreview(longDescription);
+
+      expect(preview?.preview.length).toBeLessThan(longDescription.length);
+      expect(preview?.remainder).toContain("Tail marker.");
+      expect(
+        getDescriptionPreview("A short description.")
+      ).toBeNull();
     });
   });
 
@@ -126,14 +142,39 @@ describe("pet detail queries", () => {
     });
   });
 
-  it("uses missing estimates for database pets until the pet schema supports them", async () => {
+  it("shows database age and size and estimates costs from pet attributes", async () => {
+    const externalPetId = "pet-detail-costs-from-attributes";
+    await prisma.pet.create({
+      data: {
+        externalPetId,
+        name: "Large Senior Dog",
+        species: "Dog",
+        age: "8 Years",
+        size: "Large",
+      },
+    });
+
+    await expect(
+      getPetDetailsByExternalId(externalPetId)
+    ).resolves.toMatchObject({
+      age: "8 Years",
+      size: "Large",
+      monthlyCosts: {
+        food: { min: 64, max: 91 },
+        basicCare: { min: 33, max: 51 },
+        routineVet: { min: 46, max: 73 },
+      },
+    });
+  });
+
+  it("does not estimate costs when a database pet has no recognized species", async () => {
     await prisma.pet.create({
       data: { externalPetId: "pet-detail-no-costs", name: "No Costs" },
     });
 
     await expect(
       getPetDetailsByExternalId("pet-detail-no-costs")
-    ).resolves.toMatchObject({ monthlyCosts: null });
+    ).resolves.toMatchObject({ age: null, size: null, monthlyCosts: null });
   });
 
   it("returns only the current user's favorite ID for the pet", async () => {
@@ -144,6 +185,7 @@ describe("pet detail queries", () => {
         { id: "pet-detail-other", email: "pet-detail-other@example.com" },
       ],
     });
+
     await prisma.petFavorite.create({
       data: {
         userId: "pet-detail-owner",
@@ -159,6 +201,54 @@ describe("pet detail queries", () => {
     expect(
       await getFavoriteIdForPet("pet-detail-other", externalPetId)
     ).toBeNull();
+  });
+
+  it("loads the latest weekly care estimate scoped to user, species, and breed", async () => {
+    const userId = "pet-detail-care-estimate-owner";
+    await prisma.user.createMany({
+      data: [
+        { id: userId, email: "pet-detail-care-estimate-owner@example.com" },
+        {
+          id: "pet-detail-care-estimate-other",
+          email: "pet-detail-care-estimate-other@example.com",
+        },
+      ],
+    });
+    await prisma.costEstimate.createMany({
+      data: [
+        {
+          userId,
+          species: "Dog",
+          breed: "Collie",
+          estimated10YearCost: 15000,
+          estimatedWeeklyHours: 4,
+          updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+        },
+        {
+          userId,
+          species: "Dog",
+          breed: "Collie",
+          estimated10YearCost: 17000,
+          estimatedWeeklyHours: 6.5,
+          updatedAt: new Date("2026-02-01T00:00:00.000Z"),
+        },
+        {
+          userId: "pet-detail-care-estimate-other",
+          species: "Dog",
+          breed: "Collie",
+          estimated10YearCost: 50000,
+          estimatedWeeklyHours: 40,
+          updatedAt: new Date("2026-03-01T00:00:00.000Z"),
+        },
+      ],
+    });
+
+    await expect(
+      getLatestWeeklyCareEstimate(userId, "Dog", "Collie")
+    ).resolves.toEqual({ estimatedWeeklyHours: 6.5 });
+    await expect(
+      getLatestWeeklyCareEstimate(userId, "Dog", "Poodle")
+    ).resolves.toBeNull();
   });
 
   it("returns pet details from GET /api/petdetails/:petId", async () => {

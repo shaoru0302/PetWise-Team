@@ -13,6 +13,7 @@ export type PetMonthlyCosts = {
   routineVet?: MonthlyCostRange | null;
 };
 
+
 function decodeDescription(description: string | null): string | null {
   if (description === null) {
     return null;
@@ -74,15 +75,27 @@ function getAgeFactor(age: string) {
   return 1;
 }
 
-function estimateMockMonthlyCosts(
-  pet: (typeof MOCK_PETS)[number]
-): PetMonthlyCosts {
-  const isCat = pet.species.toLowerCase() === "cat";
-  const adjustmentFactor = getSizeFactor(pet.size) * getAgeFactor(pet.age);
-  const baseCosts = isCat
+function estimateMonthlyCosts(
+  species: string | null,
+  size: string | null,
+  age: string | null
+): PetMonthlyCosts | null {
+  const normalizedSpecies = species?.trim().toLowerCase();
+  if (normalizedSpecies !== "cat" && normalizedSpecies !== "dog") {
+    return null;
+  }
+
+  const adjustmentFactor =
+    Math.round(
+      getSizeFactor(size ?? "") * getAgeFactor(age ?? "") * 100
+    ) / 100;
+  const baseCosts: Record<
+    "food" | "basicCare" | "routineVet",
+    readonly [number, number]
+  > = normalizedSpecies === "cat"
     ? { food: [20, 30], basicCare: [12, 22], routineVet: [18, 30] }
     : { food: [35, 50], basicCare: [18, 28], routineVet: [25, 40] };
-  const estimateRange = ([min, max]: number[]) => ({
+  const estimateRange = ([min, max]: readonly [number, number]) => ({
     min: Math.round(min * adjustmentFactor),
     max: Math.round(max * adjustmentFactor),
   });
@@ -101,9 +114,7 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     return {
       ...pet,
       description: decodeDescription(pet.description),
-      age: null,
-      size: null,
-      monthlyCosts: null,
+      monthlyCosts: estimateMonthlyCosts(pet.species, pet.size, pet.age),
     };
   }
 
@@ -125,6 +136,10 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     thumbnailUrl: mockPet.photoUrl,
     age: mockPet.age,
     size: mockPet.size,
-    monthlyCosts: estimateMockMonthlyCosts(mockPet),
+    monthlyCosts: estimateMonthlyCosts(
+      mockPet.species,
+      mockPet.size,
+      mockPet.age
+    ),
   };
 }
