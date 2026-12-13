@@ -1,5 +1,5 @@
 import { currentUserId } from "@project/auth";
-import { getLatestWeeklyCareEstimate, listFavorites } from "@project/domain";
+import { listFavorites } from "@project/domain";
 import FavoriteHeart from "@/components/FavoriteHeart";
 import Navbar from "@/components/common/Navbar";
 import PetCard from "@/components/PetCard";
@@ -27,12 +27,9 @@ export default async function PetDetailsPage({
   const petName = pet.name?.trim() || "Unnamed pet";
   const species = pet.species?.trim() || "Pet";
   const userId = await currentUserId();
-  const [similarPets, favorites, careEstimate] = await Promise.all([
+  const [similarPets, favorites] = await Promise.all([
     getSimilarPets(userId, pet),
     userId ? listFavorites(userId) : Promise.resolve([]),
-    userId && pet.species
-      ? getLatestWeeklyCareEstimate(userId, pet.species, pet.breed)
-      : Promise.resolve(null),
   ]);
   const favoriteIdByPet = new Map(
     favorites.map((favorite) => [favorite.externalPetId, favorite.id])
@@ -109,7 +106,7 @@ export default async function PetDetailsPage({
           <aside className="min-w-0 lg:col-span-12 xl:col-span-4">
             <PriceCalculator
               costs={pet.monthlyCosts}
-              estimatedWeeklyHours={careEstimate?.estimatedWeeklyHours ?? null}
+              estimatedWeeklyCareHours={pet.estimatedWeeklyCareHours}
             />
           </aside>
         </div>

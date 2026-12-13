@@ -116,6 +116,21 @@ describe("listPets", () => {
     expect(getScore(pets[0])).toBeGreaterThanOrEqual(getScore(pets[1]));
     expect(getScore(pets[1])).toBeGreaterThanOrEqual(getScore(pets[2]));
   });
+
+  it("lists pets without a size unscored after scored pets instead of failing", async () => {
+    await prisma.pet.create({
+      data: { externalPetId: "browse-no-size", name: "Aaron", species: "Dog" },
+    });
+
+    try {
+      const pets = await listPets("browse-user");
+
+      expect(pets).toHaveLength(4);
+      expect(pets[3]).toMatchObject({ externalPetId: "browse-no-size", score: null });
+    } finally {
+      await prisma.pet.delete({ where: { externalPetId: "browse-no-size" } });
+    }
+  });
 });
 
 describe("getBrowsePets", () => {

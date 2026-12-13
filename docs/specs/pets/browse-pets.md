@@ -22,6 +22,9 @@ from the list.
   external ID, with a matching favorite control for signed-in users.
 - When the database has no pets, `/pets` displays the shared sample pets so the
   browse-to-details flow remains available during local development.
+- When the signed-in user's profile is complete, pets are ordered by
+  compatibility score. A pet without a size has no score, shows no match
+  badge, and is listed after scored pets.
 - Each card links to `/petdetails/[petId]`.
 - Signed-out visitors can browse pets; their cards show unsaved favorite
   controls.

@@ -13,6 +13,12 @@ export type PetMonthlyCosts = {
   routineVet?: MonthlyCostRange | null;
 };
 
+type WeeklyCareAttributes = {
+  species: string | null | undefined;
+  size: string | null | undefined;
+  ageGroup: string | null | undefined;
+  activityLevel: string | null | undefined;
+};
 
 function decodeDescription(description: string | null): string | null {
   if (description === null) {
@@ -47,6 +53,66 @@ export function getPetCostTotals(costs: PetMonthlyCosts | null | undefined) {
     monthly,
     yearly: { min: monthly.min * 12, max: monthly.max * 12 },
   };
+}
+
+export function estimateWeeklyCareHours({
+  species,
+  size,
+  ageGroup,
+  activityLevel,
+}: WeeklyCareAttributes): number | null {
+  const speciesKey = species?.trim().toLowerCase();
+  const sizeKey = size
+    ?.trim()
+    .match(/^(small|medium|large)\b/i)?.[1]
+    .toLowerCase();
+  const ageGroupKey = ageGroup?.trim().toLowerCase();
+  const activityLevelKey = activityLevel
+    ?.trim()
+    .replace(/[\s_-]/g, "")
+    .toLowerCase();
+
+  const speciesBaseHours: Record<string, number> = { cat: 4, dog: 10 };
+  const sizeAdditions: Record<string, number> = {
+    small: 0,
+    medium: 1,
+    large: 2,
+  };
+  const ageGroupAdditions: Record<string, number> = {
+    young: 2,
+    adult: 0,
+    senior: 1,
+  };
+  const activityAdditions: Record<string, number> = {
+    slightlyactive: 0,
+    moderatelyactive: 2,
+    highlyactive: 4,
+  };
+
+  const baseHours = speciesKey ? speciesBaseHours[speciesKey] : undefined;
+  // Missing details fall back to the middle value; unrecognized ones give no estimate.
+  const sizeAddition = size?.trim()
+    ? sizeKey
+      ? sizeAdditions[sizeKey]
+      : undefined
+    : sizeAdditions.medium;
+  const ageGroupAddition = ageGroupKey
+    ? ageGroupAdditions[ageGroupKey]
+    : ageGroupAdditions.adult;
+  const activityAddition = activityLevelKey
+    ? activityAdditions[activityLevelKey]
+    : activityAdditions.moderatelyactive;
+
+  if (
+    baseHours === undefined ||
+    sizeAddition === undefined ||
+    ageGroupAddition === undefined ||
+    activityAddition === undefined
+  ) {
+    return null;
+  }
+
+  return baseHours + sizeAddition + ageGroupAddition + activityAddition;
 }
 
 function getSizeFactor(size: string) {
@@ -115,6 +181,7 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
       ...pet,
       description: decodeDescription(pet.description),
       monthlyCosts: estimateMonthlyCosts(pet.species, pet.size, pet.age),
+      estimatedWeeklyCareHours: estimateWeeklyCareHours(pet),
     };
   }
 
@@ -136,10 +203,13 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     thumbnailUrl: mockPet.photoUrl,
     age: mockPet.age,
     size: mockPet.size,
+    ageGroup: mockPet.ageGroup,
+    activityLevel: mockPet.activityLevel,
     monthlyCosts: estimateMonthlyCosts(
       mockPet.species,
       mockPet.size,
       mockPet.age
     ),
+    estimatedWeeklyCareHours: estimateWeeklyCareHours(mockPet),
   };
 }

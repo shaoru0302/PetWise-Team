@@ -39,14 +39,15 @@ export async function listPets(userId: string | null) {
       age: pet.age,
       size: pet.size,
     },
-    score: computeCompatibility(user, pet),
+    // pets without a size can't be scored; they sort after scored pets
+    score: pet.size == null ? null : computeCompatibility(user, pet),
   }));
 
   return scoredPets
     .sort(
       (a, b) =>
         // sort by compatibility first, then name, then pet id
-        b.score - a.score ||
+        (b.score ?? -1) - (a.score ?? -1) ||
         (a.pet.name ?? "").localeCompare(b.pet.name ?? "") ||
         a.pet.externalPetId.localeCompare(b.pet.externalPetId)
     )
