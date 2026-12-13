@@ -13,7 +13,6 @@ export type PetMonthlyCosts = {
   routineVet?: MonthlyCostRange | null;
 };
 
-
 function decodeDescription(description: string | null): string | null {
   if (description === null) {
     return null;
@@ -23,7 +22,7 @@ function decodeDescription(description: string | null): string | null {
 }
 
 function hasCostRange(
-  range: MonthlyCostRange | null | undefined
+  range: MonthlyCostRange | null | undefined,
 ): range is MonthlyCostRange {
   return typeof range?.min === "number" && typeof range.max === "number";
 }
@@ -78,7 +77,7 @@ function getAgeFactor(age: string) {
 function estimateMonthlyCosts(
   species: string | null,
   size: string | null,
-  age: string | null
+  age: string | null,
 ): PetMonthlyCosts | null {
   const normalizedSpecies = species?.trim().toLowerCase();
   if (normalizedSpecies !== "cat" && normalizedSpecies !== "dog") {
@@ -86,15 +85,14 @@ function estimateMonthlyCosts(
   }
 
   const adjustmentFactor =
-    Math.round(
-      getSizeFactor(size ?? "") * getAgeFactor(age ?? "") * 100
-    ) / 100;
+    Math.round(getSizeFactor(size ?? "") * getAgeFactor(age ?? "") * 100) / 100;
   const baseCosts: Record<
     "food" | "basicCare" | "routineVet",
     readonly [number, number]
-  > = normalizedSpecies === "cat"
-    ? { food: [20, 30], basicCare: [12, 22], routineVet: [18, 30] }
-    : { food: [35, 50], basicCare: [18, 28], routineVet: [25, 40] };
+  > =
+    normalizedSpecies === "cat"
+      ? { food: [20, 30], basicCare: [12, 22], routineVet: [18, 30] }
+      : { food: [35, 50], basicCare: [18, 28], routineVet: [25, 40] };
   const estimateRange = ([min, max]: readonly [number, number]) => ({
     min: Math.round(min * adjustmentFactor),
     max: Math.round(max * adjustmentFactor),
@@ -119,7 +117,7 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
   }
 
   const mockPet = MOCK_PETS.find(
-    (candidate) => candidate.externalPetId === externalPetId
+    (candidate) => candidate.externalPetId === externalPetId,
   );
 
   if (!mockPet) {
@@ -134,12 +132,13 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     description: decodeDescription(mockPet.description),
     sex: null,
     thumbnailUrl: mockPet.photoUrl,
+    photos: mockPet.photoUrl ? [mockPet.photoUrl] : [],
     age: mockPet.age,
     size: mockPet.size,
     monthlyCosts: estimateMonthlyCosts(
       mockPet.species,
       mockPet.size,
-      mockPet.age
+      mockPet.age,
     ),
   };
 }
