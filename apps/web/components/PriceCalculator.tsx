@@ -32,10 +32,10 @@ function formatWeeklyHours(value: number | null | undefined) {
 
 export default function PriceCalculator({
   costs,
-  estimatedWeeklyHours,
+  estimatedWeeklyCareHours,
 }: {
   costs: PetMonthlyCosts | null | undefined;
-  estimatedWeeklyHours: number | null;
+  estimatedWeeklyCareHours: number | null;
 }) {
   const categories = [
     { label: "Food", range: costs?.food },
@@ -76,22 +76,23 @@ export default function PriceCalculator({
         <span>Estimated Yearly Total</span>
         <span className="tabular-nums">{formatRange(yearly)}</span>
       </div>
+      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+        This is an estimate; actual costs may vary depending on your location.
+      </p>
 
       <div className="my-4 border-t border-[#DCE6F0]" />
 
       <div className="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
         <span>Estimated Care Time / Week</span>
         <span className="tabular-nums">
-          {formatWeeklyHours(estimatedWeeklyHours)}
+          {formatWeeklyHours(estimatedWeeklyCareHours)}
         </span>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-slate-500">
-        Based on your latest saved estimate for this species and breed.
+        Rough estimate based on the pet’s species, size, age group, and activity
+        level.
       </p>
 
-      <p className="mt-2 text-xs leading-relaxed text-slate-500">
-        This is an estimate; actual costs may vary depending on your location.
-      </p>
 
       <div className="mt-6 grid gap-2.5">
         <button

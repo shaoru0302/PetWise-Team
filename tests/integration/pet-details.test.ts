@@ -8,6 +8,7 @@ let getFavoriteIdForPet: typeof import("@project/domain").getFavoriteIdForPet;
 let getLatestWeeklyCareEstimate: typeof import("@project/domain").getLatestWeeklyCareEstimate;
 let getPetDetailsByExternalId: typeof import("../../apps/web/lib/pet-details").getPetDetailsByExternalId;
 let getPetCostTotals: typeof import("../../apps/web/lib/pet-details").getPetCostTotals;
+let estimateWeeklyCareHours: typeof import("../../apps/web/lib/pet-details").estimateWeeklyCareHours;
 let getPetDetails: typeof import("../../apps/web/app/api/petdetails/[petId]/route").GET;
 
 beforeAll(async () => {
@@ -25,6 +26,9 @@ beforeAll(async () => {
   getPetCostTotals = (
     await import("../../apps/web/lib/pet-details")
   ).getPetCostTotals;
+  estimateWeeklyCareHours = (
+    await import("../../apps/web/lib/pet-details")
+  ).estimateWeeklyCareHours;
   getPetDetails = (
     await import("../../apps/web/app/api/petdetails/[petId]/route")
   ).GET;
@@ -103,6 +107,7 @@ describe("pet detail queries", () => {
         basicCare: { min: 18, max: 28 },
         routineVet: { min: 25, max: 40 },
       },
+      estimatedWeeklyCareHours: 15,
     });
 
     expect(
@@ -174,7 +179,72 @@ describe("pet detail queries", () => {
 
     await expect(
       getPetDetailsByExternalId("pet-detail-no-costs")
-    ).resolves.toMatchObject({ age: null, size: null, monthlyCosts: null });
+    ).resolves.toMatchObject({
+      age: null,
+      size: null,
+      monthlyCosts: null,
+      estimatedWeeklyCareHours: null,
+    });
+  });
+
+  it("estimates rough weekly care time from all required pet schema fields", () => {
+    expect(
+      estimateWeeklyCareHours({
+        species: "Dog",
+        size: "Medium",
+        ageGroup: "Adult",
+        activityLevel: "ModeratelyActive",
+      })
+    ).toBe(13);
+
+    expect(
+      estimateWeeklyCareHours({
+        species: "Cat",
+        size: "Small (10 lbs)",
+        ageGroup: "Young",
+        activityLevel: "SlightlyActive",
+      })
+    ).toBe(6);
+  });
+
+  it("assumes medium, adult, and moderately active when those details are missing", () => {
+    expect(
+      estimateWeeklyCareHours({
+        species: "Dog",
+        size: "Small",
+        ageGroup: "Young",
+        activityLevel: null,
+      })
+    ).toBe(14);
+
+    expect(
+      estimateWeeklyCareHours({
+        species: "Cat",
+        size: null,
+        ageGroup: null,
+        activityLevel: null,
+      })
+    ).toBe(7);
+  });
+
+  it("does not estimate weekly care time for unsupported species or values", () => {
+    expect(
+      estimateWeeklyCareHours({
+        species: "Rabbit",
+        size: "Medium",
+        ageGroup: "Adult",
+        activityLevel: "ModeratelyActive",
+      })
+    ).toBeNull();
+
+    expect(
+      estimateWeeklyCareHours({
+        species: "Dog",
+        size: "Medium",
+        ageGroup: "Adult",
+        activityLevel: "Hyper",
+      })
+    ).toBeNull();
   });
 
   it("returns only the current user's favorite ID for the pet", async () => {

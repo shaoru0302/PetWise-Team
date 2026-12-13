@@ -1,11 +1,27 @@
-export const MOCK_PETS = [
+type MockPet = {
+  externalPetId: string;
+  petName: string;
+  species: string;
+  breed: string;
+  age: string;
+  ageGroup?: string;
+  size: string;
+  activityLevel?: string;
+  score: number;
+  description: string;
+  photoUrl: string;
+};
+
+export const MOCK_PETS: MockPet[] = [
   {
     externalPetId: "sandbox-buddy",
     petName: "Buddy",
     species: "Dog",
     breed: "Golden Retriever Mix",
     age: "2 years",
+    ageGroup: "Adult",
     size: "Medium (40 lbs)",
+    activityLevel: "HighlyActive",
     score: 0.35,
     description:
       "Buddy is a friendly, energetic dog who loves people and outdoor adventures.",
@@ -17,7 +33,9 @@ export const MOCK_PETS = [
     species: "Cat",
     breed: "Domestic Shorthair",
     age: "1 year",
+    ageGroup: "Young",
     size: "Small (10 lbs)",
+    activityLevel: "ModeratelyActive",
     score: 0.86,
     description:
       "Luna is a curious, affectionate cat who enjoys sunny naps and gentle play.",
@@ -29,7 +47,9 @@ export const MOCK_PETS = [
     species: "Dog",
     breed: "Labrador Mix",
     age: "9 years",
+    ageGroup: "Senior",
     size: "Large (65 lbs)",
+    activityLevel: "HighlyActive",
     score: 0.07,
     description:
       "Max is an outgoing companion who loves walks, games, and learning new tricks.",
@@ -41,7 +61,9 @@ export const MOCK_PETS = [
     species: "Cat",
     breed: "Domestic Longhair",
     age: "4 years",
+    ageGroup: "Adult",
     size: "Medium (12 lbs)",
+    activityLevel: "SlightlyActive",
     score: 0.72,
     description:
       "Milo is a calm, fluffy cat who likes quiet company and cozy places to relax.",
@@ -53,7 +75,9 @@ export const MOCK_PETS = [
     species: "Dog",
     breed: "Beagle Mix",
     age: "2 years",
+    ageGroup: "Adult",
     size: "Medium (25 lbs)",
+    activityLevel: "HighlyActive",
     score: 0.94,
     description:
       "Bella is a cheerful, scent-loving dog who is always ready to explore.",
@@ -65,7 +89,9 @@ export const MOCK_PETS = [
     species: "Cat",
     breed: "Domestic Shorthair",
     age: "5 years",
+    ageGroup: "Adult",
     size: "Medium (11 lbs)",
+    activityLevel: "SlightlyActive",
     score: 0.4,
     description:
       "Charlie is a sweet, easygoing cat who enjoys a comfortable lap and a quiet home.",
