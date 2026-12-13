@@ -32,12 +32,20 @@ export default async function PetDetailsPage({
     userId ? listFavorites(userId) : Promise.resolve([]),
   ]);
   const favoriteIdByPet = new Map(
-    favorites.map((favorite) => [favorite.externalPetId, favorite.id])
+    favorites.map((favorite) => [favorite.externalPetId, favorite.id]),
   );
-  const photos = pet.thumbnailUrl
-    ? [{ src: pet.thumbnailUrl, alt: `${petName}, ${species}` }]
-    : [];
-
+  const photoUrls = pet.photos?.length
+    ? pet.photos
+    : pet.thumbnailUrl
+      ? [pet.thumbnailUrl]
+      : [];
+  const photos = photoUrls.map((src, index) => ({
+    src,
+    alt:
+      photoUrls.length > 1
+        ? `${petName}, ${species} (photo ${index + 1})`
+        : `${petName}, ${species}`,
+  }));
   return (
     <>
       <Navbar />
@@ -93,7 +101,6 @@ export default async function PetDetailsPage({
                 </dd>
               </div>
             </dl>
-
 
             <div className="my-5 border-t border-slate-200" />
 

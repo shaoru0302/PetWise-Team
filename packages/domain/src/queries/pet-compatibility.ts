@@ -121,8 +121,9 @@ function computeActivityScore(userActivity: string, petActivity: string) {
 
 // calculates user compatibility with pet (0.0-1.0)
 export function computeCompatibility(user: FilteredUser, pet: FilteredPet) {
-  if (user.schedule == null || user.budget == null || user.livingSpace == null || user.activityLevel == null || pet.size == null) {
-    throw new Error("Cannot calculate compatibility: required data is missing");
+  if (user.schedule == null || user.budget == null || user.livingSpace == null || user.activityLevel == null) {
+    console.warn("Cannot calculate compatibility: required user data is missing");
+    return null;
   }
 
   const petMonthlyCost = 200; // temporary until costEstimate can be imported
@@ -130,12 +131,22 @@ export function computeCompatibility(user: FilteredUser, pet: FilteredPet) {
 
   const scheduleScore = computeScheduleScore(user.schedule, petDailyHours);
   const budgetScore = computeBudgetScore(user.budget, petMonthlyCost);
-  const sizeScore = computeSizeScore(user.livingSpace, pet.size);
+
+  if (pet.size) {
+    const sizeScore = computeSizeScore(user.livingSpace, pet.size);
+
+    if (pet.activityLevel) {
+        const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
+        return 0.25 * scheduleScore + 0.25 * budgetScore + 0.25 * sizeScore + 0.25 * activityScore;
+    }
+
+    return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * sizeScore;
+  }
 
   if (pet.activityLevel) {
     const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
-    return 0.25 * scheduleScore + 0.25 * budgetScore + 0.25 * sizeScore + 0.25 * activityScore;
-  } else {
-    return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * sizeScore;
+    return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * activityScore;
   }
+
+  return 0.5 * scheduleScore + 0.5 * budgetScore;
 }

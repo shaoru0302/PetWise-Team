@@ -26,9 +26,7 @@ export default function ProfileForm() {
 
   // Map the component to the five visible states in the state diagram.
   const visualState =
-    status === "submitting" ||
-      status === "success" ||
-      status === "error"
+    status === "submitting" || status === "success" || status === "error"
       ? status
       : isComplete
         ? "All fields completed"
@@ -46,10 +44,9 @@ export default function ProfileForm() {
         if (data.profile) {
           setSchedule(data.profile.schedule ?? "");
           setBudget(
-            data.profile.budget !== null &&
-              data.profile.budget !== undefined
+            data.profile.budget !== null && data.profile.budget !== undefined
               ? String(data.profile.budget)
-              : ""
+              : "",
           );
           setLivingSpace(data.profile.livingSpace ?? "");
           setActivityLevel(data.profile.activityLevel ?? "");
@@ -63,9 +60,7 @@ export default function ProfileForm() {
     loadProfile();
   }, []);
 
-  async function handleSubmit(
-    event: React.FormEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!isComplete || status === "submitting") return;
@@ -94,9 +89,7 @@ export default function ProfileForm() {
       if (!response.ok) {
         // Transition: submitting -> error
         // for 400 or 500 responses.
-        setErrorMessage(
-          data?.error?.message ?? "Something went wrong."
-        );
+        setErrorMessage(data?.error?.message ?? "Something went wrong.");
         setStatus("error");
         return;
       }
@@ -140,10 +133,7 @@ export default function ProfileForm() {
           Daily Schedule
         </label>
 
-        <p
-          id="schedule-desc"
-          className="text-xs leading-5 text-neutral-500"
-        >
+        <p id="schedule-desc" className="text-xs leading-5 text-neutral-500">
           How much time are you usually able to spend at home?
         </p>
 
@@ -156,7 +146,7 @@ export default function ProfileForm() {
             setSchedule(e.target.value);
             handleEdit();
           }}
-          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+          className="w-full rounded-xl border border-[#C6DEFA] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
         >
           <option value="">Select your schedule</option>
           <option value="Flexible">Flexible</option>
@@ -174,11 +164,9 @@ export default function ProfileForm() {
           Monthly Budget for Pet Care
         </label>
 
-        <p
-          id="budget-desc"
-          className="text-xs leading-5 text-neutral-500"
-        >
-          Estimated monthly budget for food, routine care, and other pet expenses.
+        <p id="budget-desc" className="text-xs leading-5 text-neutral-500">
+          Estimated monthly budget for food, routine care, and other pet
+          expenses.
         </p>
 
         <select
@@ -190,7 +178,7 @@ export default function ProfileForm() {
             setBudget(e.target.value);
             handleEdit();
           }}
-          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+          className="w-full rounded-xl border border-[#C6DEFA] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
         >
           <option value="">Select your monthly budget</option>
           <option value="50">$50</option>
@@ -225,7 +213,7 @@ export default function ProfileForm() {
             setLivingSpace(e.target.value);
             handleEdit();
           }}
-          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+          className="w-full rounded-xl border border-[#C6DEFA] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
         >
           <option value="">Select your living space</option>
           <option value="Apartment">Apartment</option>
@@ -259,7 +247,7 @@ export default function ProfileForm() {
             setActivityLevel(e.target.value);
             handleEdit();
           }}
-          className="w-full rounded-xl border border-[#C6DEFA] bg-[#FCF9ED] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
+          className="w-full rounded-xl border border-[#C6DEFA] px-4 py-3 text-sm text-neutral-900 shadow-sm transition hover:border-[#6290B2] focus-visible:border-[#6290B2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290B2] disabled:bg-neutral-100 disabled:text-neutral-500"
         >
           <option value="">Select your activity level</option>
           <option value="Low">Low</option>
@@ -278,7 +266,8 @@ export default function ProfileForm() {
 
       {status === "success" && (
         <div className="space-y-3">
-          <p role="status"
+          <p
+            role="status"
             className="rounded-xl border border-[#C6DEFA] bg-[#C6DEFA]/40 px-4 py-3 text-sm text-[#365d78]"
           >
             Profile saved successfully.
@@ -294,7 +283,8 @@ export default function ProfileForm() {
       )}
 
       {status === "error" && (
-        <p role="alert"
+        <p
+          role="alert"
           className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
         >
           {errorMessage}

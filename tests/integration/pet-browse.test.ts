@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 
 type PrismaClient = import("@project/db").PrismaClient;
 let prisma: PrismaClient;
@@ -71,7 +71,7 @@ describe("listPets", () => {
     });
   });
 
-  it("returns unscored pets for users with incomplete profiles", async () => {
+  it("returns unscored pets and warns for users with incomplete profiles", async () => {
     const userId = "browse-incomplete-user";
 
     await prisma.user.create({
@@ -81,17 +81,26 @@ describe("listPets", () => {
       },
     });
 
-    const pets = await listPets(userId);
+    const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const pets = await listPets(userId);
 
-    expect(pets.map((pet) => pet.externalPetId)).toEqual([
-      "browse-a",
-      "browse-z",
-      "second-browse-z",
-    ]);
-    expect(pets.every((pet) => !("score" in pet))).toBe(true);
+      expect(pets.map((pet) => pet.externalPetId)).toEqual([
+        "browse-a",
+        "browse-z",
+        "second-browse-z",
+      ]);
+      
+      expect(pets.every((pet) => !("score" in pet))).toBe(true);
+      expect(warning).toHaveBeenCalledWith(
+        "Cannot calculate compatibility: required user data is missing"
+      );
+    } finally {
+      warning.mockRestore();
+    }
   });
 
-  it("returns pets sorted by compatibility for signed in users", async () => {
+  it("returns pets sorted by valid compatibility scores for signed in users", async () => {
     const userId = "browse-user";
 
     await prisma.user.create({
@@ -116,21 +125,6 @@ describe("listPets", () => {
     expect(getScore(pets[0])).toBeGreaterThanOrEqual(getScore(pets[1]));
     expect(getScore(pets[1])).toBeGreaterThanOrEqual(getScore(pets[2]));
   });
-
-  it("lists pets without a size unscored after scored pets instead of failing", async () => {
-    await prisma.pet.create({
-      data: { externalPetId: "browse-no-size", name: "Aaron", species: "Dog" },
-    });
-
-    try {
-      const pets = await listPets("browse-user");
-
-      expect(pets).toHaveLength(4);
-      expect(pets[3]).toMatchObject({ externalPetId: "browse-no-size", score: null });
-    } finally {
-      await prisma.pet.delete({ where: { externalPetId: "browse-no-size" } });
-    }
-  });
 });
 
 describe("getBrowsePets", () => {
@@ -139,13 +133,13 @@ describe("getBrowsePets", () => {
 
     const pets = await getBrowsePets("");
 
-    expect(pets).toHaveLength(6);
+    expect(pets).toHaveLength(23);
     expect(pets[0]).toEqual({
       externalPetId: "sandbox-bella",
       name: "Bella",
       species: "Dog",
       breed: "Beagle Mix",
-      thumbnailUrl: null,
+      thumbnailUrl: "https://loremflickr.com/800/600/beagle?lock=5",
       age: "2 years",
       size: "Medium (25 lbs)",
       score: 0.94,

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { computeCompatibility } from "@project/domain/src/queries/pet-compatibility";
 
 // note: petMonthlyCost is hardcoded as 200 and petDailyHours is hardcoded as 3
@@ -10,7 +10,7 @@ describe("computeCompatibility", () => {
         activityLevel: "Moderate",
     };
 
-    it("computes the correct compatibility score for pets with activity level", () => {
+    it("computes the correct compatibility score for pets with all fields", () => {
         const pet = {
             size: "Small" as const,
             activityLevel: "HighlyActive" as const,
@@ -30,16 +30,27 @@ describe("computeCompatibility", () => {
         expect(score).toBeCloseTo(1.1 / 3);
     });
 
-    it("fails when required fields are missing", () => {
+    it("computes the correct compatibility score for pets without size", () => {
+        const pet = {
+            size: null,
+            activityLevel: "HighlyActive" as const,
+        };
+
+        const score = computeCompatibility(user, pet);
+        expect(score).toBeCloseTo(1.7 / 3);
+    });
+
+    it("computes the correct compatibility score for pets without size or activity level", () => {
         const pet = {
             size: null,
             activityLevel: null,
-        }
+        };
 
-        expect(() => computeCompatibility(user, pet)).toThrow(
-            "Cannot calculate compatibility: required data is missing"
-        );
+        const score = computeCompatibility(user, pet);
+        expect(score).toBeCloseTo(0.5);
+    });
 
+    it("returns null and warns when required user data is missing", () => {
         const user2 = {
             schedule: null,
             budget: 150,
@@ -47,13 +58,20 @@ describe("computeCompatibility", () => {
             activityLevel: "Moderate",
         };
 
-        const pet2 = {
+        const pet = {
             size: "Small" as const,
             activityLevel: null,
         }
 
-        expect(() => computeCompatibility(user2, pet2)).toThrow(
-            "Cannot calculate compatibility: required data is missing"
-        );
+        const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        try {
+            expect(computeCompatibility(user2, pet)).toBeNull();
+            expect(warning).toHaveBeenCalledWith(
+                "Cannot calculate compatibility: required user data is missing"
+            );
+        } finally {
+            warning.mockRestore();
+        }
     });
 });

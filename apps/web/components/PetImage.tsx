@@ -11,7 +11,11 @@ export default function PetImage({
   if (photoUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={photoUrl} alt={petName} className="h-44 w-full object-cover" />
+      <img
+        src={photoUrl.replace("width=100", "width=500")}
+        alt={petName}
+        className="h-44 w-full object-cover"
+      />
     );
   }
 
