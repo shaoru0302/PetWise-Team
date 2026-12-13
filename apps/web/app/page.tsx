@@ -32,7 +32,7 @@ export default async function Home() {
 
             <a
               href="/profile"
-              className="inline-block rounded-lg bg-[#3F6F91] px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+              className="inline-block rounded-lg bg-[#3F6F91] transition hover:bg-[#39607c] px-4 py-2 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               Go to profile
             </a>

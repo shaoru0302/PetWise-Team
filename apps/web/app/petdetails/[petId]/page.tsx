@@ -49,7 +49,7 @@ export default async function PetDetailsPage({
   return (
     <>
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <main className="min-w-screen min-h-screen bg-[#FCF9ED] mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5 xl:col-span-4">
             <PetPhotoCarousel photos={photos} petName={petName} />
