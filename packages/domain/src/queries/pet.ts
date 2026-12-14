@@ -1,5 +1,6 @@
 import { prisma } from "@project/db";
 import { getUserProfile } from "./profile";
+import { estimateMonthlyCosts, getLatestWeeklyCareEstimate } from "./cost-estimate";
 import { computeCompatibility } from "./pet-compatibility";
 
 export async function listPets(userId: string | null) {
@@ -28,7 +29,12 @@ export async function listPets(userId: string | null) {
   const scoredPets = [];
 
   for (const pet of pets) {
-    const score = computeCompatibility(user, pet);
+    const costs = estimateMonthlyCosts(pet.species, pet.size, pet.age);
+    
+    const weeklyCare = pet.species ? await getLatestWeeklyCareEstimate(user.id, pet.species, pet.breed) : null;
+    const dailyHours = weeklyCare ? weeklyCare.estimatedWeeklyHours / 7 : 1;
+
+    const score = computeCompatibility(user, pet, costs, dailyHours);
 
     // if user profile is incomplete, omit compatibility scores
     if (score === null) {

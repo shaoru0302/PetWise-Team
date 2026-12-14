@@ -6,7 +6,7 @@ import PetCard from "@/components/PetCard";
 import PetDescription from "@/components/PetDescription";
 import PetPhotoCarousel from "@/components/PetPhotoCarousel";
 import PriceCalculator from "@/components/PriceCalculator";
-import { getSimilarPets } from "@/lib/browse-pets";
+import { getPetCompatibilityScore, getSimilarPets } from "@/lib/browse-pets";
 import { getPetDetailsByExternalId } from "@/lib/pet-details";
 import { notFound } from "next/navigation";
 
@@ -27,7 +27,8 @@ export default async function PetDetailsPage({
   const petName = pet.name?.trim() || "Unnamed pet";
   const species = pet.species?.trim() || "Pet";
   const userId = await currentUserId();
-  const [similarPets, favorites, careEstimate] = await Promise.all([
+  const [compatibilityScore, similarPets, favorites, careEstimate] = await Promise.all([
+    getPetCompatibilityScore(userId, pet.externalPetId),
     getSimilarPets(userId, pet),
     userId ? listFavorites(userId) : Promise.resolve([]),
     userId && pet.species
@@ -71,6 +72,14 @@ export default async function PetDetailsPage({
                 }}
                 favoriteId={favoriteIdByPet.get(pet.externalPetId) ?? null}
               />
+              {compatibilityScore != null && (
+              <span
+                className="shrink-0 text-sm font-semibold text-[#3F6F91]"
+                aria-label={`Compatibility score: ${Math.round(compatibilityScore * 100)}%`}
+              >
+                {Math.round(compatibilityScore * 100)}% Match
+              </span>
+            )}
             </div>
             <p className="mt-1 text-sm text-slate-600">
               {species}

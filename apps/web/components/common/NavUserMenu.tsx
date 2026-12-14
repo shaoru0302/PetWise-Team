@@ -18,7 +18,7 @@ export default function NavUserMenu({
     const initial = displayName[0].toUpperCase();
 
     return (
-        <div className="flex flex-1 items-center justify-end gap-2 relative">
+        <div className="cursor-pointer flex flex-1 items-center justify-end gap-2 relative">
             <Link href="/profile" className="inline-flex overflow-hidden items-center justify-center rounded-full border border-gray-300 size-10 bg-purple-100 text-md font-bold">
                 {userImage ? (
                     <img src={userImage} alt="" className="object-cover "/>
@@ -35,7 +35,6 @@ export default function NavUserMenu({
             {isOpen && (
                 <div className="absolute right-0 top-full z-50 mt-1 py-2 w-40 divide-y divide-gray-50 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg">
                     <Link href="/profile" className="block rounded-md mx-2 px-2 py-1 text-sm hover:bg-gray-100">Profile</Link>
-                    <Link href="/" className="block rounded-md mx-2 px-2 py-1 text-sm hover:bg-gray-100">Account</Link>
                     <form className="mx-2" action={signOutAction}> 
                         <button type="submit" className="block rounded-md w-full cursor-pointer px-2 py-1 text-left text-sm text-red-400 hover:text-white hover:bg-red-400">
                             Sign out

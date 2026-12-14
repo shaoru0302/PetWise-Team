@@ -85,6 +85,14 @@ export async function getBrowsePets(userId: string | null): Promise<BrowsePet[]>
   );
 }
 
+export async function getPetCompatibilityScore(
+  userId: string | null,
+  externalPetId: string,
+) {
+  const pets = await getBrowsePets(userId);
+  return pets.find((pet) => pet.externalPetId === externalPetId)?.score ?? null;
+}
+
 export async function getSimilarPets(
   userId: string | null,
   pet: Pick<BrowsePet, "externalPetId" | "species" | "age" | "size">

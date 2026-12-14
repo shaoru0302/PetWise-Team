@@ -27,13 +27,13 @@ export default function PetDescription({
         <span className="ml-1 font-semibold text-[#3478E5] group-open:hidden">
           Read more
         </span>
-        <span className="ml-1 hidden font-semibold text-[#3478E5] group-open:inline">
-          Show less
-        </span>
       </summary>
       <p className="mt-2 whitespace-pre-line">
         {preview.remainder}
       </p>
+      <span className="ml-1 hidden font-semibold text-[#3478E5] group-open:inline">
+        Show less
+      </span>
     </details>
   );
 }

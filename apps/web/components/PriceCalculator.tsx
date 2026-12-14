@@ -2,7 +2,7 @@ import {
   getPetCostTotals,
   type PetMonthlyCosts,
   type MonthlyCostRange,
-} from "@/lib/pet-details";
+} from "@project/domain";
 import Link from "next/link";
 
 const currency = new Intl.NumberFormat("en-US", {

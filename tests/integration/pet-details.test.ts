@@ -4,10 +4,10 @@ import { getDescriptionPreview } from "../../apps/web/lib/pet-description";
 type PrismaClient = import("@project/db").PrismaClient;
 let prisma: PrismaClient;
 let getPetByExternalId: typeof import("@project/domain").getPetByExternalId;
+let getPetCostTotals: typeof import("@project/domain").getPetCostTotals;
 let getFavoriteIdForPet: typeof import("@project/domain").getFavoriteIdForPet;
 let getLatestWeeklyCareEstimate: typeof import("@project/domain").getLatestWeeklyCareEstimate;
 let getPetDetailsByExternalId: typeof import("../../apps/web/lib/pet-details").getPetDetailsByExternalId;
-let getPetCostTotals: typeof import("../../apps/web/lib/pet-details").getPetCostTotals;
 let getPetDetails: typeof import("../../apps/web/app/api/petdetails/[petId]/route").GET;
 
 beforeAll(async () => {
@@ -17,14 +17,12 @@ beforeAll(async () => {
   prisma = (await import("@project/db")).prisma;
   const domain = await import("@project/domain");
   getPetByExternalId = domain.getPetByExternalId;
+  getPetCostTotals = domain.getPetCostTotals;
   getFavoriteIdForPet = domain.getFavoriteIdForPet;
   getLatestWeeklyCareEstimate = domain.getLatestWeeklyCareEstimate;
   getPetDetailsByExternalId = (
     await import("../../apps/web/lib/pet-details")
   ).getPetDetailsByExternalId;
-  getPetCostTotals = (
-    await import("../../apps/web/lib/pet-details")
-  ).getPetCostTotals;
   getPetDetails = (
     await import("../../apps/web/app/api/petdetails/[petId]/route")
   ).GET;
