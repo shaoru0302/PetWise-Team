@@ -41,7 +41,7 @@ export default function PetPhotoCarousel({
     >
       <div className="relative overflow-hidden rounded-xl bg-[#EAF2FB] shadow-sm">
         <img
-          src={activePhoto.src}
+          src={activePhoto.src.replace("width=100", "width=500")}
           alt={activePhoto.alt}
           className="aspect-[4/3] max-h-80 w-full object-cover"
         />
@@ -68,10 +68,11 @@ export default function PetPhotoCarousel({
               onClick={() => showPhoto(index)}
               aria-label={`Show photo ${index + 1} of ${photos.length}`}
               aria-current={index === activeIndex ? "true" : undefined}
-              className={`shrink-0 overflow-hidden rounded-lg border-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3478E5] ${index === activeIndex
+              className={`shrink-0 overflow-hidden rounded-lg border-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3478E5] ${
+                index === activeIndex
                   ? "border-[#3478E5]"
                   : "border-transparent opacity-75 hover:opacity-100"
-                }`}
+              }`}
             >
               <img
                 src={photo.src}

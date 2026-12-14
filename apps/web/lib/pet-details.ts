@@ -18,11 +18,12 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
       ...pet,
       description: decodeDescription(pet.description),
       monthlyCosts: estimateMonthlyCosts(pet.species, pet.size, pet.age),
+      estimatedWeeklyCareHours: estimateWeeklyCareHours(pet),
     };
   }
 
   const mockPet = MOCK_PETS.find(
-    (candidate) => candidate.externalPetId === externalPetId
+    (candidate) => candidate.externalPetId === externalPetId,
   );
 
   if (!mockPet) {
@@ -37,12 +38,16 @@ export async function getPetDetailsByExternalId(externalPetId: string) {
     description: decodeDescription(mockPet.description),
     sex: null,
     thumbnailUrl: mockPet.photoUrl,
+    photos: mockPet.photoUrl ? [mockPet.photoUrl] : [],
     age: mockPet.age,
     size: mockPet.size,
+    ageGroup: mockPet.ageGroup,
+    activityLevel: mockPet.activityLevel,
     monthlyCosts: estimateMonthlyCosts(
       mockPet.species,
       mockPet.size,
-      mockPet.age
+      mockPet.age,
     ),
+    estimatedWeeklyCareHours: estimateWeeklyCareHours(mockPet),
   };
 }

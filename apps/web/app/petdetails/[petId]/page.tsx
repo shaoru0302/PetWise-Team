@@ -1,5 +1,5 @@
 import { currentUserId } from "@project/auth";
-import { getLatestWeeklyCareEstimate, listFavorites } from "@project/domain";
+import { listFavorites } from "@project/domain";
 import FavoriteHeart from "@/components/FavoriteHeart";
 import Navbar from "@/components/common/Navbar";
 import PetCard from "@/components/PetCard";
@@ -31,21 +31,26 @@ export default async function PetDetailsPage({
     getPetCompatibilityScore(userId, pet.externalPetId),
     getSimilarPets(userId, pet),
     userId ? listFavorites(userId) : Promise.resolve([]),
-    userId && pet.species
-      ? getLatestWeeklyCareEstimate(userId, pet.species, pet.breed)
-      : Promise.resolve(null),
   ]);
   const favoriteIdByPet = new Map(
-    favorites.map((favorite) => [favorite.externalPetId, favorite.id])
+    favorites.map((favorite) => [favorite.externalPetId, favorite.id]),
   );
-  const photos = pet.thumbnailUrl
-    ? [{ src: pet.thumbnailUrl, alt: `${petName}, ${species}` }]
-    : [];
-
+  const photoUrls = pet.photos?.length
+    ? pet.photos
+    : pet.thumbnailUrl
+      ? [pet.thumbnailUrl]
+      : [];
+  const photos = photoUrls.map((src, index) => ({
+    src,
+    alt:
+      photoUrls.length > 1
+        ? `${petName}, ${species} (photo ${index + 1})`
+        : `${petName}, ${species}`,
+  }));
   return (
     <>
       <Navbar />
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+      <main className="min-w-screen min-h-screen bg-[#FCF9ED] mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="min-w-0 lg:col-span-5 xl:col-span-4">
             <PetPhotoCarousel photos={photos} petName={petName} />
@@ -106,7 +111,6 @@ export default async function PetDetailsPage({
               </div>
             </dl>
 
-
             <div className="my-5 border-t border-slate-200" />
 
             <h2 className="text-base font-semibold text-slate-900">
@@ -118,7 +122,7 @@ export default async function PetDetailsPage({
           <aside className="min-w-0 lg:col-span-12 xl:col-span-4">
             <PriceCalculator
               costs={pet.monthlyCosts}
-              estimatedWeeklyHours={careEstimate?.estimatedWeeklyHours ?? null}
+              estimatedWeeklyCareHours={pet.estimatedWeeklyCareHours}
             />
           </aside>
         </div>
