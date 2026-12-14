@@ -15,6 +15,9 @@ A pet-adoption readiness platform that helps potential adopters make responsible
 
 **Live:** <https://petwise-web.delightfuldune-e5719f63.canadacentral.azurecontainerapps.io/>
 
+https://github.com/user-attachments/assets/0e6032a8-9024-4ad3-b8e0-6862cb1052eb
+
+
 <!-- Optional but recommended: one screenshot or GIF of the thing working.
      A README with a picture gets read; a wall of text gets skimmed. -->
 
@@ -81,12 +84,12 @@ The UI in `apps/web/` is where prospective adopters build a lifestyle profile, b
 
 <!-- Who builds this. Link GitHubs. Your team charter has the roles. -->
 
-- <Shaoru Wu-Zhu> — <@shaoru0302>
-- <Edwin Alonso> — <@edwina429>
-- <Kevin Harriot> — <@markyriott>
-- <Lydia Zheng> — <@lydiZa>
-- <Momoka Yonashiro> — <@momoka-0>
-- <Sai Kaung San> — <@SaiChen22>
+- Shaoru Wu-Zhu — @shaoru0302
+- Edwin Alonso — @edwina429
+- Kevin Harriot — @markyriott
+- Lydia Zheng — @lydiZa
+- Momoka Yonashiro — @momoka-0
+- Sai Kaung San — @SaiChen22
 
 ## Contributing
 
