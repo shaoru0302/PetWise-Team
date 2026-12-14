@@ -126,8 +126,8 @@ export function computeCompatibility(user: FilteredUser, pet: FilteredPet) {
     return null;
   }
 
-  const petMonthlyCost = 200; // temporary until costEstimate can be imported
-  const petDailyHours = 3; // temporary until costEstimate can be imported
+  const petMonthlyCost = 80; // temporary
+  const petDailyHours = 1; // temporary
 
   const scheduleScore = computeScheduleScore(user.schedule, petDailyHours);
   const budgetScore = computeBudgetScore(user.budget, petMonthlyCost);
