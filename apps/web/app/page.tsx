@@ -11,7 +11,7 @@ export default async function Home() {
   const user = userId ? await getUserProfile(userId) : null;
 
   return (
-    <main className="bg-[#FCF9ED] min-h-screen">
+    <main className="">
       <Navbar></Navbar>
 
       {userId ? // If user is logged in, show welcome back page
@@ -46,14 +46,12 @@ export default async function Home() {
               <Link href="/pets" className="text-md font-bold text-gray-700 px-4 py-2 rounded-lg border border-gray-300 bg-white transition-colors hover:bg-gray-100">View Pets</Link>
               {/* <Link href="/signin" className="text-md font-bold px-4 py-2 rounded-lg border bg-neutral-50 border-gray-200 transition-colors hover:bg-gray-100">Sign In</Link> */}
             </div>
-            <img
-              className="mx-6 object-cover"
-              alt="Image of a cat and dog looking at each other."
-              src="https://static.vecteezy.com/system/resources/thumbnails/067/613/341/small/adorable-golden-retriever-and-grey-cat-sitting-together-looking-upward-harmony-pet-companions-domestic-animals-happy-pets-canine-feline-friendship-cute-animals-transparent-background-png.png"
-            ></img>
-          </div>
-        </section>
-      )}
+          </div> 
+          <img className="mx-6 object-cover" alt="Image of a cat and dog looking at each other." src="https://static.vecteezy.com/system/resources/thumbnails/067/613/341/small/adorable-golden-retriever-and-grey-cat-sitting-together-looking-upward-harmony-pet-companions-domestic-animals-happy-pets-canine-feline-friendship-cute-animals-transparent-background-png.png"></img>
+        </div>
+      </section>
+      }
     </main>
   );
 }
+

@@ -7,7 +7,6 @@ type PetDetailsData = {
   sex: string | null;
   description: string | null;
   thumbnailUrl: string | null;
-  photos?: string[] | null;
 };
 
 export default function PetDetails({ pet }: { pet: PetDetailsData }) {
@@ -16,11 +15,7 @@ export default function PetDetails({ pet }: { pet: PetDetailsData }) {
 
   return (
     <article className="overflow-hidden rounded-2xl border border-[#C6DEFA] bg-white shadow-[0_12px_30px_rgba(98,144,178,0.12)]">
-      <PetImage
-        photoUrl={pet.photos?.[0] ?? pet.thumbnailUrl}
-        species={species}
-        petName={name}
-      />{" "}
+      <PetImage photoUrl={pet.thumbnailUrl} species={species} petName={name} />
       <div className="space-y-3 p-5">
         <div>
           <h1 className="text-2xl font-semibold text-neutral-900">{name}</h1>
