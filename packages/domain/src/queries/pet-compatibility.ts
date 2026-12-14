@@ -1,7 +1,8 @@
 import type { Pet, User } from "../../../db/src/generated/prisma";
+import { getPetCostTotals, type PetMonthlyCosts } from "./cost-estimate";
 
-type FilteredUser = Pick<User,"schedule" | "budget" | "livingSpace" | "activityLevel">;
-type FilteredPet = Pick<Pet, "size" | "activityLevel">;
+type FilteredUser = Pick<User, "id" | "schedule" | "budget" | "livingSpace" | "activityLevel">;
+type FilteredPet = Pick<Pet, "species" | "breed" | "size" | "activityLevel">;
 
 function computeScheduleScore(userSchedule: string, petDailyHours: number) {
     const scheduleConvert: Record<string, number> = {
@@ -120,33 +121,36 @@ function computeActivityScore(userActivity: string, petActivity: string) {
 }
 
 // calculates user compatibility with pet (0.0-1.0)
-export function computeCompatibility(user: FilteredUser, pet: FilteredPet) {
+export function computeCompatibility(user: FilteredUser, pet: FilteredPet, costs: PetMonthlyCosts | null, dailyHours: number) {
   if (user.schedule == null || user.budget == null || user.livingSpace == null || user.activityLevel == null) {
     console.warn("Cannot calculate compatibility: required user data is missing");
     return null;
   }
 
-  const petMonthlyCost = 200; // temporary until costEstimate can be imported
-  const petDailyHours = 3; // temporary until costEstimate can be imported
+  const { monthly } = getPetCostTotals(costs);
+  if (monthly == null) return null;
 
-  const scheduleScore = computeScheduleScore(user.schedule, petDailyHours);
+  const scheduleScore = computeScheduleScore(user.schedule, dailyHours);
+
+  const petMonthlyCost = (monthly.min + monthly.max) / 2;
   const budgetScore = computeBudgetScore(user.budget, petMonthlyCost);
 
+  // every cat and dog will have an estimated cost
   if (pet.size) {
-    const sizeScore = computeSizeScore(user.livingSpace, pet.size);
+        const sizeScore = computeSizeScore(user.livingSpace, pet.size);
+
+        if (pet.activityLevel) {
+            const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
+            return 0.25 * scheduleScore + 0.25 * budgetScore + 0.25 * sizeScore + 0.25 * activityScore;
+        }
+
+        return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * sizeScore;
+    }
 
     if (pet.activityLevel) {
         const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
-        return 0.25 * scheduleScore + 0.25 * budgetScore + 0.25 * sizeScore + 0.25 * activityScore;
+        return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * activityScore;
     }
 
-    return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * sizeScore;
-  }
-
-  if (pet.activityLevel) {
-    const activityScore = computeActivityScore(user.activityLevel, pet.activityLevel);
-    return 1/3 * scheduleScore + 1/3 * budgetScore + 1/3 * activityScore;
-  }
-
-  return 0.5 * scheduleScore + 0.5 * budgetScore;
+    return 0.5 * scheduleScore + 0.5 * budgetScore;
 }

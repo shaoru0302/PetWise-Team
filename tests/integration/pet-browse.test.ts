@@ -133,13 +133,13 @@ describe("getBrowsePets", () => {
 
     const pets = await getBrowsePets("");
 
-    expect(pets).toHaveLength(23);
+    expect(pets).toHaveLength(6);
     expect(pets[0]).toEqual({
       externalPetId: "sandbox-bella",
       name: "Bella",
       species: "Dog",
       breed: "Beagle Mix",
-      thumbnailUrl: "https://loremflickr.com/800/600/beagle?lock=5",
+      thumbnailUrl: null,
       age: "2 years",
       size: "Medium (25 lbs)",
       score: 0.94,

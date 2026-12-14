@@ -2,7 +2,7 @@ import {
   getPetCostTotals,
   type PetMonthlyCosts,
   type MonthlyCostRange,
-} from "@/lib/pet-details";
+} from "@project/domain";
 import Link from "next/link";
 
 const currency = new Intl.NumberFormat("en-US", {
@@ -32,10 +32,10 @@ function formatWeeklyHours(value: number | null | undefined) {
 
 export default function PriceCalculator({
   costs,
-  estimatedWeeklyCareHours,
+  estimatedWeeklyHours,
 }: {
   costs: PetMonthlyCosts | null | undefined;
-  estimatedWeeklyCareHours: number | null;
+  estimatedWeeklyHours: number | null;
 }) {
   const categories = [
     { label: "Food", range: costs?.food },
@@ -76,23 +76,22 @@ export default function PriceCalculator({
         <span>Estimated Yearly Total</span>
         <span className="tabular-nums">{formatRange(yearly)}</span>
       </div>
-      <p className="mt-2 text-xs leading-relaxed text-slate-500">
-        This is an estimate; actual costs may vary depending on your location.
-      </p>
 
       <div className="my-4 border-t border-[#DCE6F0]" />
 
       <div className="flex items-center justify-between gap-4 text-sm font-semibold text-slate-900">
         <span>Estimated Care Time / Week</span>
         <span className="tabular-nums">
-          {formatWeeklyHours(estimatedWeeklyCareHours)}
+          {formatWeeklyHours(estimatedWeeklyHours)}
         </span>
       </div>
       <p className="mt-2 text-xs leading-relaxed text-slate-500">
-        Rough estimate based on the pet’s species, size, age group, and activity
-        level.
+        Based on your latest saved estimate for this species and breed.
       </p>
 
+      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+        This is an estimate; actual costs may vary depending on your location.
+      </p>
 
       <div className="mt-6 grid gap-2.5">
         <button

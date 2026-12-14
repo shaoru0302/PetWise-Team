@@ -13,6 +13,7 @@ from the list.
 - `apps/web/app/page.tsx`
 - `apps/web/app/pets/page.tsx`
 - `apps/web/components/PetCard.tsx`
+- `apps/web/lib/browse-pets.ts`
 - `packages/domain/src/queries/pet.ts`
 
 ## Behavior
@@ -25,6 +26,8 @@ from the list.
 - Each card links to `/petdetails/[petId]`.
 - Signed-out visitors can browse pets; their cards show unsaved favorite
   controls.
+- Signed-in visitors with an incomplete profile can browse pets, save their favorite pets, and prompt a warning in the console.
+- Signed-in visitors with a complete profile will browse pets with compatibility scores.
 - Navigating to `/pets` displays a loading screen with pet-card placeholders
   while the pet list loads.
 
@@ -38,6 +41,8 @@ from the list.
 | `/pets` is loading | A labeled loading state displays placeholders for pet cards. |
 | Visitor selects “View Details” on a card | The browser navigates to that pet's detail page. |
 | Visitor is signed out | Pets remain browsable and favorite controls are initially unsaved. |
+| Visitor is signed in with an incomplete profile                       | Pets remain browsable, favorite controls are saved, and the console logs a warning.                                                                   |
+| Visitor is signed in with a complete profile                                                                      | Pets are shown in order of their calculated compatibility score.                                                                                                                                                      |
 
 ## Verify
 

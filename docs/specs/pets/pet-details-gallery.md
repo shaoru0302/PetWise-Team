@@ -57,11 +57,9 @@ before deciding whether to contact the shelter.
   are shown only when all three ranges are present.
 - The monthly total is the sum of the three category ranges. The yearly total
   is the monthly total multiplied by 12.
-- The cost card displays a rough weekly care-time estimate based on the pet's
-  species, size, age group, and activity level. A missing size, age group, or
-  activity level is treated as medium, adult, or moderately active. It displays
-  “Not Provided” if the species or any provided value is unsupported; the
-  estimate does not depend on the signed-in user.
+- The cost card displays weekly care hours from the signed-in user's latest
+  saved cost estimate matching the pet's species and breed, or “Not Provided”
+  when the visitor is signed out or no matching estimate exists.
 - Database and sandbox pets display age and size when those fields are
   available.
 - Cat and dog monthly estimates use species-specific baseline ranges adjusted
@@ -88,9 +86,8 @@ before deciding whether to contact the shelter.
 | Pet is saved by the current user | The favorite button receives that user's favorite record ID. |
 | A monthly cost range is missing | Its row and both totals display “Not Provided”. |
 | All monthly ranges are available | Monthly and yearly totals display, with yearly equal to monthly multiplied by 12. |
-| Pet is a medium adult moderately active dog | The card displays 13 hours/week. |
-| Size, age group, or activity level is missing | The estimate assumes medium, adult, or moderately active for it. |
-| Species is missing or a provided care-time value is unsupported | Weekly care time displays “Not Provided”. |
+| A matching saved care estimate exists | The card displays its weekly hours. |
+| Visitor is signed out or has no matching estimate | Weekly care time displays “Not Provided”. |
 | Age or size is missing | The pet details page displays “Not Provided” for that field. |
 | Same-species pets are available | Up to three appear below the detail layout, with closest size and age matches first. |
 | No other pet of the same species is available | The similar-pets section is omitted. |
@@ -122,14 +119,9 @@ verify the JSON endpoint.
   multiplied by both factors and rounded to the nearest dollar.
 - Monthly estimates are calculated for both database and sandbox pets and are
   not persisted. A missing or unrecognized species produces no estimate.
-- Weekly care hours are a rough, non-user-specific heuristic. Dogs start at
-  10 hours/week and cats at 4; small, medium, and large size add 0, 1, and 2
-  hours; young, adult, and senior age groups add 2, 0, and 1 hours; slightly,
-  moderately, and highly active pets add 0, 2, and 4 hours. A missing size,
-  age group, or activity level uses the medium, adult, or moderately active
-  value. The estimate is unavailable when the species is missing or
-  unsupported, or when a provided size, age group, or activity level is
-  unsupported.
+- Weekly care hours come only from the current user's most recently updated
+  cost estimate with an exact species and breed match. The lookup is user-scoped;
+  no estimate is shown for signed-out visitors or when there is no match.
 - Similar pets are selected from the database listing or shared sample fallback.
   Size matches and ages within two years each increase similarity ranking;
   ties are deterministic by name and external ID.

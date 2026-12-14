@@ -39,7 +39,7 @@ export default function FavoriteHeart({
   }
 
   return (
-    <div className="relative inline-flex">
+    <div className="cursor-pointer relative inline-flex">
       <button
         type="button"
         onClick={toggle}
