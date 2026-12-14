@@ -1,53 +1,70 @@
-# Starter Skeleton — C12 Fall 2026
+<!--
+This becomes YOUR project's README. When your project has a name:
 
-Use this template, its your app now.
+    cp README.template.md README.md
 
-(And when it *is* your app — named, with a feature or two shipped — replace
-this file: `cp README.template.md README.md`, fill in the placeholders, land
-it as a PR. This page is the starter's README, not your project's. See
-[README.template.md](README.template.md).)
+…then fill every <placeholder>, delete these guidance comments, and land it
+as a PR (a good first "docs rode along" PR). The starter's original README
+always lives on in the template repo — you lose nothing by replacing it.
+Everything not in <angle brackets> is already true of this codebase; keep it.
+-->
 
-The layers of a real web application exists in this repo — a page, an API,
-a database, tests, CI. All of it minimal. **You will work in
-layers we haven't studied yet. That's not a gap in the plan; that's the job.**
-Each week of class goes deep on one layer that's already here under your feet.
+# 🐾 PetWise
 
-## Get running (no Docker, no installs beyond Node)
+A pet-adoption readiness platform that helps potential adopters make responsible, compatibility-based adoption decisions.
+
+**Live:** <https://petwise-web.delightfuldune-e5719f63.canadacentral.azurecontainerapps.io/>
+
+<!-- Optional but recommended: one screenshot or GIF of the thing working.
+     A README with a picture gets read; a wall of text gets skimmed. -->
+
+## What it does
+
+<!-- One line per shipped feature, linking its spec — the spec is the full
+     story, this list is the menu. Grows as features land. -->
+
+- Users can create a lifestyle profile ([spec](docs/specs/profile/profile.md))
+- Users can browse adoptable pets ([spec](docs/specs/pets/browse-pets.md))
+- Users can view additional pet details, such as a description from the shelter and estimated costs ([spec](docs/specs/pets/pet-details-gallery.md))
+- Users with a complete profile receive a compatibility score with each pet based on their own lifestyle ([spec](docs/specs/pets/pet-matching.md))
+- Users can save their favorite pets ([spec](docs/specs/favorites/favorites.md))
+
+## Run it locally
+
+No Docker, no cloud account — everything runs from npm.
 
 ```bash
 pnpm install
-pnpm prisma:generate     # builds the typed database client (empty schema — example branches add models)
-pnpm dev                 # starts web + YOUR OWN Postgres server + Azurite
+pnpm prisma:generate     # typed DB client
+pnpm dev                 # web + worker + your own Postgres + Azurite
+pnpm db:seed             # demo data (with dev running)
 ```
 
-`pnpm dev` starts **four processes**: the Next.js app, the background worker,
-a real PostgreSQL server that npm installed for you (data in `.pgdata/`,
-migrations auto-apply on boot), and Azurite (local Azure blob + queue storage,
-data in `.azurite/`).
+Check it worked: `http://localhost:3000/api/health` → `{"status":"ok","db":"ok"}`.
+All commands: see `package.json` scripts, or `CONTRIBUTING.md` for the
+pre-push set (`pnpm test && pnpm typecheck && pnpm build`).
 
-Check it worked: `http://localhost:3000/api/health`
-says `{"status":"ok","db":"ok"}`.
+### Create a user account
+1. Create a Google OAuth client at https://console.cloud.google.com/auth/clients
+   - Create a project first if necessary
+   - Select Application type --> Web application
+   - Choose a name of your preference
+   - Add http://localhost:3000/api/auth/callback/google to Authorized redirect URIs
+   - Click Create
+   - Store the client secret in a safe place (you can only view it once)
+2. Create a file called `.env.local`  in `apps/web based` on `.env.example`
+3. From `apps/web`, run `npx auth secret` in your terminal
+4. Check that `AUTH_SECRET` is written to `.env.local`
+5. Add your Google client ID after `AUTH_GOOGLE_ID=` and your client secret after `AUTH_GOOGLE_SECRET=`
+6. Set `AUTH_URL=http://localhost:3000`
 
-## The map
-
-```
-browser ──fetch────▶ apps/web/app/api/health/route.ts
-                ───▶ packages/db ──▶ YOUR Postgres server (:5433)
-                ───▶ packages/services (queue + storage + notify) ──▶ Azurite
-                    apps/worker
-                    polls queue, processes jobs
-```
-
-Every cloud dependency follows the same pattern — a **seam**: local stand-in by
-default, real Azure when an env var says so. See `docs/specs/seams.md`.
-
-## The monorepo layout
+## How it's built
 
 ```
 apps/                           # deployable processes
 ├── web/                        #   Next.js app (the UI)
 ├── worker/                     #   background worker
-├── db-server/                  #   dev-only Postgres host (replaced by Azure in Week 10)
+├── db-server/                  #   dev-only Postgres host
 └── migrate/                    #   migration CLI + seed script
 
 packages/                       # shared libraries
@@ -55,66 +72,27 @@ packages/                       # shared libraries
 ├── services/                   #   Azure adapters (queue, storage, notify)
 ├── domain/                     #   Zod schemas + queries (web-only)
 ├── log/                        #   pino logger
-└── auth/                       #   dev identity stub (real auth in Week 8)
+└── auth/                       #   Auth.js with Google OAuth
 ```
 
-**Apps** are deployable. **Packages** are shared — no app imports from another app.
-Every package has a README explaining its role.
+The UI in `apps/web/` is where prospective adopters build a lifestyle profile, browse pets, view compatibility scores, and save their favorites. `packages/domain/` contains web-facing validation and user-scoped database queries, keeping that application logic out of the UI. `apps/web/` calls these functions, which use `packages/db/` to access PostgreSQL. Local development runs embedded PostgreSQL from `apps/db-server/`, while production uses Azure Database for PostgreSQL flexible server.
 
-**Example branches** add their own models, API routes, workers, and feature specs
-under `docs/specs/<domain>/`.
+## Team
 
-## Rules of the road
+<!-- Who builds this. Link GitHubs. Your team charter has the roles. -->
 
-- Work on a branch; open a PR; your pod reviews it with the checklist. Every PR gets
-  a green check or a red X from CI — red means fix it before asking for review.
-- **No AI-generated code gets merged unread.** You own every line in your PR.
-- Stuck 15 minutes? Pod thread → stand-up → TA → office hours. In that order.
+- <Shaoru Wu-Zhu> — <@shaoru0302>
+- <Edwin Alonso> — <@edwina429>
+- <Kevin Harriot> — <@markyriott>
+- <Lydia Zheng> — <@lydiZa>
+- <Momoka Yonashiro> — <@momoka-0>
+- <Sai Kaung San> — <@SaiChen22>
 
-## Commands
+## Contributing
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Start all four processes: web + worker + Postgres + Azurite |
-| `pnpm dev:web` | Next.js app only |
-| `pnpm worker` | Background worker only |
-| `pnpm db:dev` | Dev Postgres server only |
-| `pnpm azurite` | Azure storage emulator only |
-| `pnpm test` | Run all unit tests (what CI runs) |
-| `pnpm test:integration` | Run integration tests against PGlite |
-| `pnpm typecheck` | TypeScript, strict, for every package |
-| `pnpm db:migrate` | Apply migrations over the wire |
-| `pnpm db:reset` | Nuke local DB, re-migrate |
-| `pnpm prisma:generate` | Regenerate the Prisma client |
+Workflow, ground rules, and the documentation system: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Agent conventions (any harness): [`AGENTS.md`](AGENTS.md).
 
-## OpenCode agents
+---
 
-This repo ships with opencode agent files in `.opencode/`. The default agent is
-`mentor` — a teaching-mode agent that explains rather than edits. Switch to
-`build` when you want to execute a plan. The `@project` scope is a placeholder;
-replace it via search-and-replace across all `package.json` files.
-
-## FAQ
-
-**Why am I running my own database server?** Because databases ARE servers —
-one process owns the data files, everything else (the web app, the worker,
-`psql`) connects as a client. npm installed a real PostgreSQL for you
-(`apps/db-server/` runs it; data in `.pgdata/`; `db:reset` nukes it). In
-Week 10 you swap YOUR server for Azure's managed one by setting a single env
-var (`DATABASE_URL`) — same wire protocol, same driver, same code. Tests skip
-the server entirely and run PGlite (Postgres-in-WebAssembly) in memory —
-that's the third door in `packages/db/src/client.ts`.
-
-**What's Azurite?** Microsoft's official storage emulator, running from npm —
-fake Azure Blob + Queue storage on your laptop (data in `.azurite/`). Attached
-images and job messages live in its blob / queue stores. In Week 10, one env var
-points the same code at real Azure Storage.
-
-**Why is there stuff in here we haven't learned?** Because that's what every
-codebase you'll ever be hired into looks like. Use AI to read it — then verify
-what it tells you by running the code. That habit is the whole course.
-
-**Where are the example apps?** This is the boilerplate `main` branch — empty
-schema, generic infrastructure. Switch to an `example/*` branch to see a
-working application built on the same skeleton. Each example branch has its
-own feature specs in `docs/specs/<domain>/`.
+<sub>Built on the CTP C12 full-stack starter — Next.js · Prisma · Postgres · Azure.</sub>
